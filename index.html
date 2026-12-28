@@ -1,0 +1,2273 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fb">
+<meta name="robots" content="noindex,nofollow">
+<title>ROS 期末自测 · 220 题</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132440;--weak:#536581;--line:#dbe3ee;--blue:#2453d8;--tint:#edf3ff;--ok:#087557;--no:#b33142;--r:16px;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:#f3f6fb;color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:550;cursor:pointer;min-height:44px;padding:8px 13px;border-radius:11px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.5;cursor:default}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #739fff;outline-offset:2px}
+button svg{width:20px;height:20px;flex-shrink:0}
+button.primary{background:var(--blue);color:white}button.ghost{border:1px solid var(--line);background:white}button.on{color:var(--blue);background:var(--tint)}
+@media(hover:hover){button:hover:not(:disabled){background:#e8effd;color:#173da5}button.primary:hover{background:#1b43b9;color:white}}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{margin:auto;max-width:1110px;padding:0 24px}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header .wrap{min-height:76px}.logo{display:flex;align-items:center;gap:11px;font-weight:750;font-size:1.25rem;letter-spacing:.01em}.logo svg{width:43px;height:43px}
+header nav{display:flex;gap:5px;color:var(--weak)}header nav button{font-size:.9375rem}
+main.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding-top:30px;padding-bottom:60px;align-items:start}
+aside,#lesson{min-width:0}.paper,aside{background:white;border:1px solid #e0e6f1;border-radius:20px;box-shadow:0 5px 24px #193b7010}
+aside{padding:18px 12px}aside h2{padding:0 9px 12px;font-size:1rem}aside h2 small{font-size:.85rem;font-weight:500}h1,h2,h3,p,pre{margin:0}small,.muted{color:var(--weak)}small{font-size:.875rem}
+.list{width:100%;text-align:left;justify-content:flex-start;gap:10px;padding:11px 9px;line-height:1.5;min-height:55px;font-size:.9375rem}
+.list .num{font:600 .875rem var(--mono);color:var(--weak)}.list.on .num{color:var(--blue)}.list .count{margin-left:auto;white-space:nowrap;font-weight:400;font-size:.8125rem}
+aside .list .count{display:none}.sidefoot{border-top:1px solid var(--line);padding:14px 10px 0;color:var(--weak);font-size:.875rem}
+.eyebrow{color:var(--blue);font-size:.875rem;font-weight:650;display:flex;align-items:center;gap:7px}
+h1{font-size:1.5rem;line-height:1.4;margin-top:4px;letter-spacing:.01em}
+.track{height:7px;background:#dfe6f3;overflow:hidden;border-radius:9px;margin:13px 0 17px}.track i{display:block;height:100%;border-radius:8px;background:var(--blue);transition:width .2s}
+.paper{padding:24px 30px}.meta{color:var(--weak);font-size:.875rem;display:flex;align-items:center;gap:12px}.badge{background:#e8efff;padding:4px 11px;color:#2049b7;border-radius:7px;font-weight:650}
+.icon{padding:8px;min-width:44px}.bookmark{color:var(--weak)}.bookmark.on{background:#fff4dc;color:#b06300}.bookmark.on svg{fill:#ffd169}
+h2.q{font-size:1.25rem;font-weight:650;line-height:1.62;margin:10px 0 20px}
+.options{display:grid;gap:12px}.opt{background:#fff;border:1.5px solid var(--line);width:100%;text-align:left;justify-content:flex-start;gap:13px;min-height:62px;padding:13px 16px;font-weight:500;font-size:1.0625rem;border-radius:13px}
+.opt span:first-child{flex-shrink:0;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#f1f4fa;color:#465877;font:600 .95rem var(--mono)}
+.opt svg{margin-left:auto}.opt:disabled{opacity:1}.opt.good,.good{color:var(--ok);border-color:#8acdb8;background:#ecfaf4}.opt.bad,.bad{color:var(--no);border-color:#f2b2b8;background:#fff1f1}
+.opt.good span:first-child{background:var(--ok);color:white}.opt.bad span:first-child{background:var(--no);color:white}
+.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0 0}.actions button{flex:1;font-size:1rem;white-space:nowrap}
+.actions .link,.link{color:var(--blue);font-size:.9375rem}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px}.foot button{flex:1;min-height:48px}.foot button:nth-child(2){flex:.8;color:var(--weak)}
+.explain{background:#f5f8fd;border-radius:14px;padding:17px;margin-top:18px;font-size:1rem;line-height:1.8}
+.explain h3{font-size:1rem;color:var(--blue);margin-bottom:6px}.explain p{white-space:pre-wrap}.explain p+p{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;color:#374b68}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;tab-size:2;font: .9375rem/1.72 var(--mono);border-radius:12px;padding:17px;background:#13223c;color:#f2f6ff;margin:12px 0}
+pre b{color:#89f2dc;background:#204355;border-radius:3px}pre em{color:#ffdd8c;font-style:normal}.keys{color:#ab2639;font:600 .94rem/1.7 var(--mono)}
+textarea,.entry input{border:1px solid #cdd8e7;background:#fbfcff;border-radius:10px;padding:10px;width:100%;font-size:1rem}textarea{resize:vertical;min-height:136px}.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.entry label{display:flex;align-items:center;gap:6px}.entry input{min-width:0;font-family:var(--mono)}
+dialog{margin:auto;padding:0;border:0;color:var(--ink);border-radius:20px;max-height:85vh;max-height:85dvh;width:min(92%,540px);overscroll-behavior:contain;box-shadow:0 12px 44px #081b4030}
+dialog::backdrop{background:#0e1d3e70}dialog .title{position:sticky;top:0;background:#fff;z-index:1;padding:14px 16px;border-bottom:1px solid var(--line)}dialog h2{font-size:1.15rem}.inside{padding:16px 20px 22px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 18px}.grid button{padding:6px;min-width:0;border:1px solid #d1dcef}.grid .here{outline:2px solid var(--blue)}
+.review{border-bottom:1px solid var(--line);padding:14px 0}.review h3{font-size:1rem}.review p{white-space:pre-wrap}.review b{color:#b23042}.review pre b{color:#83ebd6}
+.notice{font-size:.875rem;color:var(--weak);text-align:center;margin-top:20px}.mobile{display:none}
+@media(max-width:840px){
+main.wrap{display:block;padding-top:20px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}.wrap{padding:0 16px}aside{display:none}
+header .wrap{min-height:64px}.logo{font-size:1.08rem;gap:7px}.logo svg{width:35px;height:35px}header nav{gap:1px}header nav button{font-size:.9rem;padding:6px 8px;gap:5px}
+h1{font-size:1.26rem;margin-top:8px}h2.q{font-size:1.15rem;margin:9px 0 16px}.paper{padding:13px 16px 16px;border-radius:17px}.track{margin:12px 0 15px;height:6px}
+.opt{min-height:57px;font-size:1rem;padding:12px;gap:11px}.options{gap:10px}.foot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:7px;z-index:3}
+.foot button{min-height:46px;padding:8px}.mobile{display:inline-flex}.desktop{display:none}.explain{padding:13px}.actions{gap:7px}.actions button{padding:8px}
+pre{font-size:.875rem;padding:13px}.entry{grid-template-columns:1fr}dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.inside{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){.wrap{padding:0 10px}.paper{padding:10px 12px 15px}header nav button{padding:4px}.foot button{font-size:.9375rem}.logo svg{width:29px}.meta{gap:7px}.actions button{font-size:.93rem}.logo{font-size:1rem}}
+</style>
+<header><div class="wrap row"><div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="14" fill="#2453d8"/><path d="M24 17v-6" stroke="white" stroke-width="2.7"/><circle cx="24" cy="10" r="3" fill="#6bffce"/><rect x="7" y="21" width="34" height="9" rx="4" fill="#88aaff"/><rect x="10" y="15" width="28" height="21" rx="8" fill="white"/><rect x="14" y="19" width="20" height="12" rx="5" fill="#132953"/><path d="M20 24v2m8-2v2" stroke="#73f6ce" stroke-width="3" stroke-linecap="round"/></svg>ROS 期末自测</div><nav id="nav" aria-label="复习"></nav></div></header>
+<main class="wrap"><aside id="topics"></aside><section id="lesson"></section></main>
+<dialog id="sheet" aria-labelledby="sheetname"></dialog>
+<script type="application/json" id="data">[
+ [
+  "工作空间与四种名称",
+  [
+   [
+    "第一次编译整个 ros_ws，应在哪个目录执行 catkin_make？",
+    [
+     "~/ros_ws/devel",
+     "~/ros_ws/build",
+     "~/ros_ws/src",
+     "~/ros_ws"
+    ],
+    "D",
+    "在根目录编译，src 存源码，build 存构建过程文件。"
+   ],
+   [
+    "哪个文件负责声明包名、版本和包依赖？",
+    [
+     "package.xml",
+     "setup.bash",
+     "CMakeLists.txt",
+     "main.cpp"
+    ],
+    "A",
+    "清单负责声明，CMakeLists.txt 负责安排构建。"
+   ],
+   [
+    "add_executable(talker src/a.cpp) 默认生成的可执行文件名是？",
+    [
+     "a",
+     "a.cpp",
+     "talker",
+     "src"
+    ],
+    "C",
+    "第一个参数是目标名，默认也决定输出名。"
+   ],
+   [
+    "上题再设置 OUTPUT_NAME 为 voice，rosrun 的第二个位置参数填什么？",
+    [
+     "a.cpp",
+     "talker",
+     "voice",
+     "节点名"
+    ],
+    "C",
+    "运行要找磁盘上实际生成的程序，CMake 目标名仍是 talker。"
+   ],
+   [
+    "ros::init 的第三个参数通常指定什么？",
+    [
+     "默认节点名",
+     "包名",
+     "源码路径",
+     "话题名"
+    ],
+    "A",
+    "默认名可以被 launch 的 name 或 __name 重映射。"
+   ],
+   [
+    "新终端只加载系统 ROS，找不到已编译的自建包。优先做什么？",
+    [
+     "重写回调",
+     "删除源码",
+     "加载工作空间环境",
+     "重装系统"
+    ],
+    "C",
+    "source 在当前 shell 中修改环境，新终端需要相应配置。"
+   ],
+   [
+    "哪条命令可确定当前被找到的 student_hub 目录？",
+    [
+     "rospack find student_hub",
+     "rosparam list",
+     "rosmsg list",
+     "rosnode list"
+    ],
+    "A",
+    "rospack 查功能包，rosnode 查运行中的节点。"
+   ],
+   [
+    "同一可执行文件能否同时启动成两个节点？",
+    [
+     "可以，使用不同全名",
+     "必须换包",
+     "不能",
+     "必须复制源码"
+    ],
+    "A",
+    "名称在运行时解析，可改基名或命名空间。"
+   ],
+   [
+    "本课程使用的 ROS C++ 客户端库叫什么？",
+    [
+     "roscore",
+     "roslaunch",
+     "catkin",
+     "roscpp"
+    ],
+    "D",
+    "catkin 负责构建，roscpp 提供节点编程接口。"
+   ],
+   [
+    "只修改普通 C++ 源码后，怎样让正在运行的程序采用新逻辑？",
+    [
+     "只改话题名",
+     "重新编译并重启该程序",
+     "只保存",
+     "只 source"
+    ],
+    "B",
+    "旧进程不会因磁盘上的源码更新而执行新逻辑。"
+   ]
+  ],
+  [
+   [
+    "从空目录开始创建工作空间和 student_hub 包，写出命令。",
+    "source /opt/ros/noetic/setup.bash；mkdir -p ~/ros_ws/src；cd ~/ros_ws/src；catkin_create_pkg student_hub roscpp std_msgs；cd ..；catkin_make；source devel/setup.bash",
+    "在 src 建包，回到根目录编译。答案中的中文分号表示换行。"
+   ],
+   [
+    "src、build、devel 分别放什么？",
+    "src 保存功能包源码，build 保存中间文件和缓存，devel 保存开发环境的生成物、程序及 setup.bash。",
+    "一般改 src，直接改生成物会被下一次编译覆盖。"
+   ],
+   [
+    "给定包 demo、文件 a.cpp、目标 talker、输出 voice、节点 front，写启动命令。",
+    "rosrun demo voice __name:=front",
+    "a.cpp 是源码，talker 是构建目标，voice 是程序，front 是运行时节点名。"
+   ],
+   [
+    "要让 src/a.cpp 编译成 pub 并链接 ROS 库，写出两行 CMake。",
+    "add_executable(pub src/a.cpp)；target_link_libraries(pub ${catkin_LIBRARIES})",
+    "第一行创建目标，第二行链接库。自定义接口另加生成依赖。"
+   ],
+   [
+    "如何确认一个功能包被找到，并进入其目录查看文件？",
+    "rospack find student_hub；roscd student_hub；pwd；ls",
+    "先看 ROS 解析出的路径，再确认当前路径和文件内容。"
+   ],
+   [
+    "为什么修改了 ~/.bashrc，当前终端还找不到包？如何修复？",
+    "当前 shell 还没读取新配置。执行 source ~/.bashrc，再用 rospack find student_hub 验证。",
+    "配置文件中应先加载系统环境，再加载工作空间的 devel/setup.bash。"
+   ],
+   [
+    "简述 ROS 的目标，并说出其组织结构的三个层面。",
+    "主要目标是复用机器人软件。文件系统层组织代码，计算图层描述节点通信，社区层共享软件和文档。",
+    "按磁盘上、运行时、开发者之间三个角度记忆。"
+   ],
+   [
+    "启动一个普通节点前，roscore、rosrun、roslaunch 各做什么？",
+    "roscore 启动 Master、参数服务器和 rosout 等。rosrun 运行指定程序。roslaunch 按 XML 启动和配置节点。",
+    "通常本机 roslaunch 可自动启动缺失的本地 Master，rosrun 不负责这一步。"
+   ]
+  ],
+  [
+   [
+    "自建节点。按顺序补全主函数、初始化、句柄、循环条件与休眠。",
+    "int main(int argc, char **[①]) {\n  ros::[②](argc, argv, \"talker\");\n  ros::[③] nh;\n  ros::Rate r(1);\n  while (ros::[④]()) {\n    ROS_INFO(\"ready\");\n    r.[⑤]();\n  }\n  return 0;\n}",
+    [
+     "argv",
+     "init",
+     "NodeHandle",
+     "ok",
+     "sleep"
+    ],
+    "先初始化再创建句柄。ok() 检查节点是否仍应运行，Rate 的 sleep() 控制节拍。",
+    "int main(int argc, char **argv) {\n  ros::init(argc, argv, \"talker\");\n  ros::NodeHandle nh;\n  ros::Rate r(1);\n  while (ros::ok()) {\n    ROS_INFO(\"ready\");\n    r.sleep();\n  }\n  return 0;\n}"
+   ],
+   [
+    "发布普通字符串。消息对象叫 msg，话题 chatter，队列长度 10。",
+    "#include \u003cstd_msgs/[①].h>\n// 以下放在已创建 nh 的 main 中\nros::[②] pub =\n    nh.[③]\u003cstd_msgs::String>(\"chatter\", 10);\nstd_msgs::String msg;\nmsg.[④] = \"hello\";\npub.[⑤](msg);",
+    [
+     "String",
+     "Publisher",
+     "advertise",
+     "data",
+     "publish"
+    ],
+    "消息类型带大写 S。字符串内容放进 data，publish 传消息对象。",
+    "#include \u003cstd_msgs/String.h>\n// 以下放在已创建 nh 的 main 中\nros::Publisher pub =\n    nh.advertise\u003cstd_msgs::String>(\"chatter\", 10);\nstd_msgs::String msg;\nmsg.data = \"hello\";\npub.publish(msg);"
+   ],
+   [
+    "订阅字符串，使用只读共享指针，按 %s 输出并持续处理回调。",
+    "void cb(const std_msgs::String::[①] &msg) {\n  ROS_INFO(\"%s\", msg->[②].[③]());\n}\n// 以下放在已创建 nh 的 main 中\nros::Subscriber sub = nh.[④](\"chatter\", 10, cb);\nros::[⑤]();",
+    [
+     "ConstPtr",
+     "data",
+     "c_str",
+     "subscribe",
+     "spin"
+    ],
+    "消息指针用箭头，字符串对象用点号。注册时传 cb，不能写成 cb()。",
+    "void cb(const std_msgs::String::ConstPtr &msg) {\n  ROS_INFO(\"%s\", msg->data.c_str());\n}\n// 以下放在已创建 nh 的 main 中\nros::Subscriber sub = nh.subscribe(\"chatter\", 10, cb);\nros::spin();"
+   ],
+   [
+    "用 demo 包里的 voice 程序启动 front 节点，日志显示在屏幕。",
+    "\u003c[①]>\n  \u003cnode [②]=\"demo\" [③]=\"voice\"\n        [④]=\"front\" output=\"[⑤]\"/>\n\u003c/launch>",
+    [
+     "launch",
+     "pkg",
+     "type",
+     "name",
+     "screen"
+    ],
+    "pkg 找包，type 找程序，name 取节点名。源码文件 a.cpp 不写进 type。",
+    "\u003claunch>\n  \u003cnode pkg=\"demo\" type=\"voice\"\n        name=\"front\" output=\"screen\"/>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "自定义消息与发布订阅",
+  [
+   [
+    "people.msg 里直接声明姓名，合法写法是？",
+    [
+     "String name",
+     "name string",
+     "string name",
+     "std::string name"
+    ],
+    "C",
+    "接口文件用 ROS 内置类型，类型在前，字段在后。"
+   ],
+   [
+    "uint16 的最大值为多少？",
+    [
+     "65535",
+     "32767",
+     "4294967295",
+     "65536"
+    ],
+    "A",
+    "无符号 16 位有 65536 个值，从 0 开始。"
+   ],
+   [
+    "用 C++ 声明 student_hub 包中 people 消息对象，类型应写成？",
+    [
+     "student_hub::people",
+     "student_hub.people",
+     "people.msg",
+     "student_hub/people"
+    ],
+    "A",
+    "C++ 用作用域运算符，命令行的接口名用斜杠。"
+   ],
+   [
+    "哪项负责构建期生成消息代码？",
+    [
+     "message_runtime",
+     "rosbag",
+     "roslaunch",
+     "message_generation"
+    ],
+    "D",
+    "generation 对应生成，runtime 对应使用生成结果的运行依赖。"
+   ],
+   [
+    "只查看 people 的字段，哪个命令正确？",
+    [
+     "rosnode info people",
+     "rostopic show",
+     "rosmsg show student_hub/people",
+     "rossrv list"
+    ],
+    "C",
+    "rosmsg show 接收消息类型，查看定义无需发布者运行。"
+   ],
+   [
+    "话题同名但自定义消息定义不兼容，会发生什么？",
+    [
+     "忽略多余字段",
+     "自动转成字符串",
+     "Master 翻译数据",
+     "连接协商可能失败"
+    ],
+    "D",
+    "除名称外，消息类型和定义也须兼容。"
+   ],
+   [
+    "advertise\u003cT>(\"data\", 10) 中的 10 表示什么？",
+    [
+     "等待十秒",
+     "10 Hz",
+     "发布队列长度",
+     "每次发十条"
+    ],
+    "C",
+    "发布频率取决于循环或定时器。"
+   ],
+   [
+    "ros::Rate(1) 下，先发布 20 再自增。第 5 条的年龄是多少？",
+    [
+     "24",
+     "25",
+     "20",
+     "21"
+    ],
+    "A",
+    "第 1 条为 20，第 n 条为 20+n−1，未到上限时成立。"
+   ],
+   [
+    "哪个写法能在 uint16 达上限时阻止继续自增？",
+    [
+     "age \u003c 65535",
+     "age > 0",
+     "age \u003c= 65535",
+     "age != 0"
+    ],
+    "A",
+    "等于 65535 时必须跳过 ++，否则会回到 0。"
+   ],
+   [
+    "查看当前话题的发布者和订阅者应使用什么？",
+    [
+     "rostopic info",
+     "rosparam get",
+     "rosmsg show",
+     "rostopic echo"
+    ],
+    "A",
+    "info 查端点，echo 看实际内容。"
+   ]
+  ],
+  [
+   [
+    "写出 people.msg 的三行字段，并说出所在目录。",
+    "student_hub/msg/people.msg 中依次写 string name；uint16 age；string hobby。",
+    "字段各占一行，末尾不写 C++ 分号。大小写与代码保持一致。"
+   ],
+   [
+    "写出自定义消息在 package.xml 中两项关键依赖，按格式 2 作答。",
+    "\u003cbuild_depend>message_generation\u003c/build_depend> 和 \u003cexec_depend>message_runtime\u003c/exec_depend>。",
+    "一个负责生成阶段，一个支持运行阶段。使用其他包的消息时还要声明对应包。"
+   ],
+   [
+    "概述 CMakeLists.txt 中生成 people 消息的四步。",
+    "find_package 引入 message_generation，add_message_files(FILES people.msg)，generate_messages()，catkin_package(CATKIN_DEPENDS message_runtime)。",
+    "这里仅列消息相关项。若嵌入其他包的消息，还需列出生成依赖。"
+   ],
+   [
+    "为什么使用本包新消息的 pub 目标有时第一次并行编译失败？",
+    "头文件可能还没生成。加 add_dependencies(pub ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})。",
+    "这行控制编译先后，链接库仍要用 target_link_libraries。"
+   ],
+   [
+    "用命令从话题名追到类型、字段和一条消息。",
+    "rostopic type /student/people；rosmsg show student_hub/people；rostopic echo -n 1 /student/people",
+    "先查类型，再看结构，最后读一条实际数据。"
+   ],
+   [
+    "接收端写 msg->name，发送端写 msg.name，为什么？",
+    "接收回调中的 msg 是共享指针，使用 ->。发送端的 msg 是普通消息对象，使用点号。",
+    "看变量的实际类型。同名变量在不同函数里可以有不同类型。"
+   ],
+   [
+    "学号字段为 uint32，能直接装下完整学号 202412345678 吗？",
+    "不能。uint32 最大为 4294967295。此处取后八位写 ID = 12345678，班级写入 class_name。",
+    "若题目要求原样保留全部数字，可另选 string 或 uint64，但不能自行改给定接口。"
+   ],
+   [
+    "怎样在保留原话题的同时增加另一种学生信息？",
+    "在 student_info_msg 定义 student_info.msg。使用包声明接口包依赖，另建发布器和独立话题，在同一 1 Hz 循环分别发布。",
+    "不能在同一话题上混发两种不兼容的消息。"
+   ]
+  ],
+  [
+   [
+    "按实验一填入头文件、发布类型及字段，姓名与爱好已给出。",
+    "#include \u003cstudent_hub/[①].h>\n// main 内\nros::Publisher pub = nh.[②]\u003cstudent_hub::[③]>(\n    \"/student/people\", 10);\nstudent_hub::people m;\nm.[④] = \"小明\";\nm.[⑤] = \"跑步\";",
+    [
+     "people",
+     "advertise",
+     "people",
+     "name",
+     "hobby"
+    ],
+    "头文件用包名/类型.h，模板参数用包名::类型。people 的小写取自题设文件名。",
+    "#include \u003cstudent_hub/people.h>\n// main 内\nros::Publisher pub = nh.advertise\u003cstudent_hub::people>(\n    \"/student/people\", 10);\nstudent_hub::people m;\nm.name = \"小明\";\nm.hobby = \"跑步\";"
+   ],
+   [
+    "首条 20 岁，每秒发一次，达到 uint16 最大值后继续发布但不自增。",
+    "m.age = [①];\nros::Rate rate([②]);\nwhile (ros::ok()) {\n  pub.[③](m);\n  if (m.age [④] 65535) ++m.age;\n  rate.[⑤]();\n}",
+    [
+     "20",
+     "1",
+     "publish",
+     "\u003c",
+     "sleep"
+    ],
+    "初值放循环外，先发后加。条件若用 \u003c=，最大值也会执行自增。",
+    "m.age = 20;\nros::Rate rate(1);\nwhile (ros::ok()) {\n  pub.publish(m);\n  if (m.age \u003c 65535) ++m.age;\n  rate.sleep();\n}"
+   ],
+   [
+    "接收自定义消息并打印姓名，队列长度为 10，回调名 show。",
+    "void show(const student_hub::people::[①] &p) {\n  ROS_INFO(\"%s\", p->[②].c_str());\n}\n// main 内\nros::[③] s =\n    nh.subscribe(\"/student/people\", [④], [⑤]);\nros::spin();",
+    [
+     "ConstPtr",
+     "name",
+     "Subscriber",
+     "10",
+     "show"
+    ],
+    "订阅对象需保持存活，show 交给 ROS 调用。ConstPtr 的大小写不能改。",
+    "void show(const student_hub::people::ConstPtr &p) {\n  ROS_INFO(\"%s\", p->name.c_str());\n}\n// main 内\nros::Subscriber s =\n    nh.subscribe(\"/student/people\", 10, show);\nros::spin();"
+   ],
+   [
+    "同包启动两个程序 people_pub、people_sub，节点名分别为 send、recv。",
+    "\u003claunch>\n  \u003c[①] pkg=\"student_hub\" type=\"[②]\"\n        name=\"[③]\"/>\n  \u003cnode pkg=\"student_hub\" type=\"[④]\"\n        name=\"[⑤]\"/>\n\u003c/launch>",
+    [
+     "node",
+     "people_pub",
+     "send",
+     "people_sub",
+     "recv"
+    ],
+    "同一个包能包含多个目标。两个节点靠匹配的话题和类型通信，不靠节点名配对。",
+    "\u003claunch>\n  \u003cnode pkg=\"student_hub\" type=\"people_pub\"\n        name=\"send\"/>\n  \u003cnode pkg=\"student_hub\" type=\"people_sub\"\n        name=\"recv\"/>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "服务通信与两层判断",
+  [
+   [
+    "SetMotion.srv 的上下两部分由什么分隔？",
+    [
+     ":::",
+     "===",
+     "***",
+     "---"
+    ],
+    "D",
+    "上方是请求，下方是响应。三个英文短横独占一行。"
+   ],
+   [
+    "哪个调用真正把请求发给服务端？",
+    [
+     "call",
+     "advertiseService",
+     "serviceClient",
+     "waitForExistence"
+    ],
+    "A",
+    "建立客户端、等待服务、发送请求是三个不同动作。"
+   ],
+   [
+    "服务回调中哪个参数用于写回结果？",
+    [
+     "Request &req",
+     "Rate &rate",
+     "Response &res",
+     "NodeHandle &nh"
+    ],
+    "C",
+    "req 读输入，res 写输出，引用让修改保留下来。"
+   ],
+   [
+    "服务正常处理但业务拒绝，应该怎样返回？",
+    [
+     "success=false 且 return true",
+     "终止节点",
+     "return false 即可",
+     "success=true"
+    ],
+    "A",
+    "正常返回才能把拒绝原因送到客户端。"
+   ],
+   [
+    "client.call(srv) 返回 false，最稳妥的判断是？",
+    [
+     "本次调用失败",
+     "一定超速",
+     "一定成功",
+     "必须读取旧响应"
+    ],
+    "A",
+    "通信或服务处理可能失败，此时不能把响应当本次的有效结果。"
+   ],
+   [
+    "哪个是 C++ 服务类型？",
+    [
+     "SetMotion.request",
+     "turtle_interfaces::SetMotion",
+     "/set_motion",
+     "SetMotion.srv"
+    ],
+    "B",
+    "服务名是寻址用的，服务类型才放进模板尖括号。"
+   ],
+   [
+    "哪个命令用来查看运行中的服务名称？",
+    [
+     "rosmsg list",
+     "rosservice list",
+     "rostopic list",
+     "rossrv list"
+    ],
+    "B",
+    "rossrv list 列出可发现的服务类型，不要求服务已启动。"
+   ],
+   [
+    "要切换运动模式且立即获知是否接受，首选哪种机制？",
+    [
+     "全局变量",
+     "参数轮询",
+     "持续话题",
+     "服务"
+    ],
+    "D",
+    "一次请求配一次响应，适合明确返回结果。"
+   ],
+   [
+    "使用普通同步 call 时，客户端会怎样？",
+    [
+     "自动每秒调用",
+     "变为订阅端",
+     "等待本次调用完成或失败",
+     "立刻忽略结果"
+    ],
+    "C",
+    "同步等待与持续接收消息是两种流程。"
+   ],
+   [
+    "服务请求字段为 num1，客户端对象为 srv，应如何赋 3？",
+    [
+     "req.srv=3",
+     "srv.response.num1=3",
+     "srv.request.num1=3",
+     "srv.num1=3"
+    ],
+    "C",
+    "客户端对象包含 request 与 response，输入写进前者。"
+   ]
+  ],
+  [
+   [
+    "从注册到返回结果，简述 ROS1 服务通信的流程。",
+    "服务端向 Master 注册名称和地址。客户端查询地址，直连服务端并发请求。服务端执行回调并返回响应。",
+    "Master 负责查找，具体业务由服务端处理。"
+   ],
+   [
+    "按顺序默写 SetMotion.srv 的请求、分隔符与响应。",
+    "string mode；float32 linear_velocity；float32 angular_velocity；---；bool success；string message",
+    "每项单独一行。mode 是字符串，三种合法取值在回调中判断。"
+   ],
+   [
+    "写出查询 /set_motion 类型、查看结构、调用停止的三条命令。",
+    "rosservice type /set_motion；rossrv show turtle_interfaces/SetMotion；rosservice call /set_motion \"stop\" 0.0 0.0",
+    "位置传参按 srv 请求字段的顺序，停止的两项速度都为 0。"
+   ],
+   [
+    "服务端为何常能省略 advertiseService 的尖括号类型？",
+    "回调签名中已写 Request &req 和 Response &res，编译器可由参数推导服务请求与响应类型。",
+    "客户端只传服务名时缺少这类信息，通常显式写 serviceClient\u003c服务类型>。"
+   ],
+   [
+    "等待服务成功后为什么还检查 call？",
+    "等待只说明当时服务可用。稍后服务可能退出或通信中断，所以 call 仍有可能失败。",
+    "先等可用，再看本次调用结果，最后看业务结果。"
+   ],
+   [
+    "写出客户端可能看到的三种结果。",
+    "call 为假表示调用失败。call 为真且 success 为假表示收到拒绝。两者为真才表示请求被接受。",
+    "前两种要区分，收到拒绝时还能打印 message。"
+   ],
+   [
+    "rosservice 与 rossrv 如何区分？各举一个例子。",
+    "rosservice 面向运行实例，如 rosservice info /set_motion。rossrv 面向类型，如 rossrv show turtle_interfaces/SetMotion。",
+    "小写路径通常是服务实例，包名/类型名是接口定义。"
+   ],
+   [
+    "若服务端把形参 req 改名为 a，读取模式的语句怎么改？",
+    "改为 a.mode。若原来是 std::string mode = req.mode，右侧改为 a.mode，左侧变量名可以保留。",
+    "局部变量能自行命名，点号后的字段由 srv 决定。"
+   ]
+  ],
+  [
+   [
+    "加法服务 AddInts 的请求为 num1、num2，响应字段为 sum。填回调。",
+    "[①] add(ros_exam::AddInts::[②] &req,\n         ros_exam::AddInts::[③] &res) {\n  res.[④] = req.num1 + req.[⑤];\n  return true;\n}",
+    [
+     "bool",
+     "Request",
+     "Response",
+     "sum",
+     "num2"
+    ],
+    "回调返回 bool，计算结果通过 res 返回。Request 与 Response 是类型名。",
+    "bool add(ros_exam::AddInts::Request &req,\n         ros_exam::AddInts::Response &res) {\n  res.sum = req.num1 + req.num2;\n  return true;\n}"
+   ],
+   [
+    "使用 nh 注册名为 add_ints 的服务，回调 add 已定义。",
+    "ros::[①] server =\n    nh.[②](\"[③]\", [④]);\nros::[⑤]();",
+    [
+     "ServiceServer",
+     "advertiseService",
+     "add_ints",
+     "add",
+     "spin"
+    ],
+    "先保存服务对象，再进入回调处理。传入 add 时没有函数调用括号。",
+    "ros::ServiceServer server =\n    nh.advertiseService(\"add_ints\", add);\nros::spin();"
+   ],
+   [
+    "创建客户端，等待服务，把 3 和 4 写进请求并发送。",
+    "ros::ServiceClient c =\n    nh.[①]\u003cros_exam::AddInts>(\"add_ints\");\nc.[②]();\nros_exam::AddInts srv;\nsrv.[③].num1 = 3;\nsrv.request.num2 = 4;\nif (c.[④](srv)) ROS_INFO(\"%d\", srv.[⑤].sum);",
+    [
+     "serviceClient",
+     "waitForExistence",
+     "request",
+     "call",
+     "response"
+    ],
+    "等待函数不传 srv，call 才传整个服务对象。返回成功后读 response.sum。",
+    "ros::ServiceClient c =\n    nh.serviceClient\u003cros_exam::AddInts>(\"add_ints\");\nc.waitForExistence();\nros_exam::AddInts srv;\nsrv.request.num1 = 3;\nsrv.request.num2 = 4;\nif (c.call(srv)) ROS_INFO(\"%d\", srv.response.sum);"
+   ],
+   [
+    "用参数 mode 指定客户端的私有模式，默认 stop。程序名 motion_client。",
+    "\u003claunch>\n  \u003c[①] name=\"mode\" [②]=\"stop\"/>\n  \u003cnode pkg=\"turtle_control\" type=\"[③]\" name=\"client\">\n    \u003c[④] name=\"mode\" type=\"str\" value=\"$([⑤] mode)\"/>\n  \u003c/node>\n\u003c/launch>",
+    [
+     "arg",
+     "default",
+     "motion_client",
+     "param",
+     "arg"
+    ],
+    "arg 是启动时传入的值，node 内的 param 将它写到 /client/mode。",
+    "\u003claunch>\n  \u003carg name=\"mode\" default=\"stop\"/>\n  \u003cnode pkg=\"turtle_control\" type=\"motion_client\" name=\"client\">\n    \u003cparam name=\"mode\" type=\"str\" value=\"$(arg mode)\"/>\n  \u003c/node>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "小海龟控制与状态反馈",
+  [
+   [
+    "控制 turtlesim 速度通常发布哪种消息？",
+    [
+     "turtlesim/Pose",
+     "geometry_msgs/Twist",
+     "geometry_msgs/Point",
+     "std_msgs/String"
+    ],
+    "B",
+    "Twist 表示速度，Pose 提供位姿反馈。"
+   ],
+   [
+    "平面运动中前进速度与转向角速度写入哪里？",
+    [
+     "x 和 y",
+     "linear.z 和 angular.x",
+     "linear.y 和 angular.y",
+     "linear.x 和 angular.z"
+    ],
+    "D",
+    "前进沿自身 x 轴，转向绕 z 轴。"
+   ],
+   [
+    "哪组 straight 请求符合本次实验？",
+    [
+     "(0,0)",
+     "(1,0.1)",
+     "(2.1,0)",
+     "(2,0)"
+    ],
+    "D",
+    "直行要求 0 \u003c v ≤ 2 且 w = 0，上界 2 可以取。"
+   ],
+   [
+    "哪组 circle 请求符合本次实验？",
+    [
+     "(1,−2)",
+     "(1,−2.1)",
+     "(1,0)",
+     "(0,1)"
+    ],
+    "A",
+    "角速度允许负数，限制的是绝对值。"
+   ],
+   [
+    "当前正在绕圆，收到 stop(0,1)，应如何处理？",
+    [
+     "改为直行",
+     "只清零线速度",
+     "拒绝并保持绕圆",
+     "直接停下"
+    ],
+    "C",
+    "stop 需要两个速度同时为 0，非法请求不能改变原状态。"
+   ],
+   [
+    "若 v 是 NaN，应该首先怎样处理？",
+    [
+     "沿用上一次 v 并接受",
+     "当作 0",
+     "强转整数",
+     "拒绝非有限数"
+    ],
+    "D",
+    "std::isfinite 可以过滤 NaN 和正负无穷。"
+   ],
+   [
+    "还没收到第一次 Pose 时，状态中的 pose_valid 设为什么？",
+    [
+     "等于速度",
+     "false",
+     "true",
+     "等于 x"
+    ],
+    "B",
+    "初始化为零的位姿字段不能证明已经收到反馈。"
+   ],
+   [
+    "状态从 1 Hz 改为 2 Hz，控制频率保持多少？",
+    [
+     "5 Hz",
+     "10 Hz",
+     "2 Hz",
+     "1 Hz"
+    ],
+    "B",
+    "实验把持续控制和状态报告分开调度。"
+   ],
+   [
+    "理想圆周运动 v=1.5，w=−0.5 时，半径是多少？",
+    [
+     "−3",
+     "3",
+     "0.75",
+     "1"
+    ],
+    "B",
+    "半径取 v/abs(w)，负号仅影响旋转方向。"
+   ],
+   [
+    "enable_monitor:=false 时，哪个现象符合实验设计？",
+    [
+     "海龟必停",
+     "仍发布状态",
+     "速度改为零",
+     "服务消失"
+    ],
+    "B",
+    "关闭监测节点不改变控制端的发布逻辑。"
+   ]
+  ],
+  [
+   [
+    "背出三种模式的全部接受条件。",
+    "先要求 v、w 都有限。straight 要 0 \u003c v ≤ 2 且 w = 0。circle 要 0 \u003c v ≤ 2 且 0 \u003c abs(w) ≤ 2。stop 要 v = w = 0。",
+    "直行和绕圆都要求正线速度。只有绕圆允许非零角速度。"
+   ],
+   [
+    "为什么服务端收到合法请求后仍要循环发布 Twist？",
+    "服务只负责切换并保存模式与目标速度。循环以 10 Hz 持续发速度，避免仿真端因长时间未收到命令而停止。",
+    "服务管切换，话题管持续运动。"
+   ],
+   [
+    "写出先绕圆再停止的两条控制命令。",
+    "rosservice call /set_motion \"circle\" 1.0 -1.0；rosservice call /set_motion \"stop\" 0.0 0.0",
+    "两条分开执行，中间观察轨迹。负角速度对应顺时针转向。"
+   ],
+   [
+    "按顺序写出 TurtleStatus 的字段与类型。",
+    "string mode；float32 linear_velocity；float32 angular_velocity；float32 x；float32 y；float32 theta；bool pose_valid",
+    "前 3 项为控制状态，中间 3 项为位姿，最后 1 项说明位姿是否有效。"
+   ],
+   [
+    "如何用两条命令确认控制频率与状态频率？",
+    "rostopic hz /turtle1/cmd_vel；rostopic hz /turtle_status。分别观察平均值约 10 Hz 与默认 1 Hz。",
+    "每次等几条样本后读 average rate，按 Ctrl+C 再测下一项。"
+   ],
+   [
+    "服务回了 success=true，海龟却不动，优先查哪三项？",
+    "查请求是否实际要求运动。用 rostopic info /turtle1/cmd_vel 核对两端，再用 rostopic echo /turtle1/cmd_vel 看速度值。",
+    "服务接受只说明已更新目标，还需检查映射、持续发布和仿真订阅。"
+   ],
+   [
+    "怎样验证非法请求不会改变状态？",
+    "先发合法 circle 并记录 mode、v、w，再发 straight 1.0 1.0，检查 success=false 和原因，再比较状态及速度。",
+    "应比较运动模式和目标速度。海龟仍在运动，x、y 可以变化。"
+   ],
+   [
+    "怎样区分“尚未得到位姿”和“真实位姿刚好为零”？",
+    "初始化 pose_valid=false。收到 Pose 回调后复制 x、y、theta 并置 true。监测端先检查该标志。",
+    "有效性由是否收到消息决定，不由坐标值决定。"
+   ]
+  ],
+  [
+   [
+    "按实验要求检查圆周运动，先过滤非有限数，再限制速度。",
+    "bool valid = std::[①](v) && std::isfinite(w);\nbool circle = valid && mode [②] \"circle\"\n    && 0 \u003c v && v [③] 2\n    && 0 \u003c std::[④](w) && std::abs(w) [⑤] 2;",
+    [
+     "isfinite",
+     "==",
+     "\u003c=",
+     "abs",
+     "\u003c="
+    ],
+    "需要 \u003ccmath>。C++ 范围判断要分成两次比较，不能照抄数学连写。",
+    "bool valid = std::isfinite(v) && std::isfinite(w);\nbool circle = valid && mode == \"circle\"\n    && 0 \u003c v && v \u003c= 2\n    && 0 \u003c std::abs(w) && std::abs(w) \u003c= 2;"
+   ],
+   [
+    "服务回调中 ok 表示参数合法。拒绝时返回原因，禁止更新原模式。",
+    "if ([①]ok) {\n  res.[②] = false;\n  res.[③] = \"invalid\";\n  return [④];\n}\nmode = req.[⑤];\nv = req.linear_velocity;\nw = req.angular_velocity;\nres.success = true;\nreturn true;",
+    [
+     "!",
+     "success",
+     "message",
+     "true",
+     "mode"
+    ],
+    "拒绝分支提前返回，保证不执行后面的赋值。return true 让客户端收到拒绝信息。",
+    "if (!ok) {\n  res.success = false;\n  res.message = \"invalid\";\n  return true;\n}\nmode = req.mode;\nv = req.linear_velocity;\nw = req.angular_velocity;\nres.success = true;\nreturn true;"
+   ],
+   [
+    "主循环持续处理回调，以 10 Hz 发布线速度 v 和角速度 w。",
+    "ros::Rate rate([①]);\nwhile (ros::ok()) {\n  ros::[②]();\n  geometry_msgs::Twist cmd;\n  cmd.linear.[③] = v;\n  cmd.angular.[④] = w;\n  pub.[⑤](cmd);\n  rate.sleep();\n}",
+    [
+     "10",
+     "spinOnce",
+     "x",
+     "z",
+     "publish"
+    ],
+    "先处理服务和位姿回调，再使用当前速度。循环里若换成 spin() 会阻塞后续发布。",
+    "ros::Rate rate(10);\nwhile (ros::ok()) {\n  ros::spinOnce();\n  geometry_msgs::Twist cmd;\n  cmd.linear.x = v;\n  cmd.angular.z = w;\n  pub.publish(cmd);\n  rate.sleep();\n}"
+   ],
+   [
+    "控制器使用相对名 cmd_vel 和 pose，映射到默认海龟的两个接口。",
+    "\u003claunch>\n  \u003cnode pkg=\"turtle_control\" type=\"control_server\" name=\"ctrl\">\n    \u003c[①] [②]=\"cmd_vel\" [③]=\"turtle1/cmd_vel\"/>\n    \u003cremap from=\"[④]\" to=\"[⑤]\"/>\n  \u003c/node>\n\u003c/launch>",
+    [
+     "remap",
+     "from",
+     "to",
+     "pose",
+     "turtle1/pose"
+    ],
+    "from 写程序原先使用的名称，to 写目标名称。这里都不加开头的斜杠，便于放进分组。",
+    "\u003claunch>\n  \u003cnode pkg=\"turtle_control\" type=\"control_server\" name=\"ctrl\">\n    \u003cremap from=\"cmd_vel\" to=\"turtle1/cmd_vel\"/>\n    \u003cremap from=\"pose\" to=\"turtle1/pose\"/>\n  \u003c/node>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "launch、参数与名称解析",
+  [
+   [
+    "哪个标签只声明启动变量，不会自动写入参数服务器？",
+    [
+     "param",
+     "arg",
+     "rosparam",
+     "node"
+    ],
+    "B",
+    "arg 在 launch 解析时使用，要写入参数还需 param 等操作。"
+   ],
+   [
+    "要从包目录定位配置文件，应使用哪种替换表达式？",
+    [
+     "$(arg demo)",
+     "$(find demo)",
+     "$(pkg demo)",
+     "$(node demo)"
+    ],
+    "B",
+    "find 返回包路径，arg 读取已声明的启动参数值。"
+   ],
+   [
+    "节点 /robot1/ctrl 用普通 nh 发布相对名 cmd_vel，最终名称为？",
+    [
+     "/ctrl/cmd_vel",
+     "/robot1/ctrl/cmd_vel",
+     "/robot1/cmd_vel",
+     "/cmd_vel"
+    ],
+    "C",
+    "普通句柄的默认命名空间为 /robot1，节点名不会自动拼进去。"
+   ],
+   [
+    "同一节点用私有句柄读取 rate，实际查哪个键？",
+    [
+     "/ctrl/rate",
+     "/robot1/rate",
+     "/rate",
+     "/robot1/ctrl/rate"
+    ],
+    "D",
+    "私有句柄的命名空间包含节点名。"
+   ],
+   [
+    "在 robot1 组内，名字 /pose 未被重映射时解析到哪里？",
+    [
+     "/pose/robot1",
+     "/pose",
+     "/robot1/pose",
+     "/robot1/ctrl/pose"
+    ],
+    "B",
+    "以斜杠开头的是全局名，不再拼接组名。"
+   ],
+   [
+    "让节点异常退出后自动重启用哪个属性？",
+    [
+     "respawn",
+     "output",
+     "required",
+     "unless"
+    ],
+    "A",
+    "respawn 控制重新启动，respawn_delay 设置间隔。"
+   ],
+   [
+    "required=\"true\" 节点退出时，roslaunch 通常怎样处理？",
+    [
+     "自动改名",
+     "清空所有包",
+     "关闭本次启动管理的其余节点",
+     "只发警告"
+    ],
+    "C",
+    "关键节点退出触发整个启动任务关闭，不能同时设 respawn=true。"
+   ],
+   [
+    "若 enable=false，哪个条件仍会启动节点？",
+    [
+     "if=\"$(arg enable)\"",
+     "if=\"false\"",
+     "unless=\"$(arg enable)\"",
+     "unless=\"true\""
+    ],
+    "C",
+    "unless 在条件为假时生效，和 if 方向相反。"
+   ],
+   [
+    "向 rosrun 启动的节点传入私有参数 rate=2，应写什么？",
+    [
+     "__rate:=2",
+     "rate=2",
+     "_rate:=2",
+     "__name:=2"
+    ],
+    "C",
+    "私有参数前一个下划线，特殊重映射 __name 前两个。"
+   ],
+   [
+    "哪条命令能查看参数服务器中已有的键名？",
+    [
+     "rosservice list",
+     "rosparam list",
+     "rosnode list",
+     "rosmsg list"
+    ],
+    "B",
+    "rosparam list 列键，get 读值。"
+   ]
+  ],
+  [
+   [
+    "写出 node 中 pkg、type、name、output 的含义。",
+    "pkg 指功能包，type 指可执行文件，name 指运行时节点名，output=\"screen\" 让节点输出显示在终端。",
+    "type 不填源文件名。启动设置的 name 可以覆盖代码默认名。"
+   ],
+   [
+    "节点在 /robot1 组中名叫 ctrl。组内节点外的 p1 与节点内的 p2 各在哪里？",
+    "p1 为 /robot1/p1，p2 为 /robot1/ctrl/p2。假定两个参数名都没有前导斜杠。",
+    "节点外跟组名，节点内再加节点名。"
+   ],
+   [
+    "写出 arg、param 和 rosparam 的区别。",
+    "arg 传启动变量，param 设置单个参数，rosparam 常用来批量加载 YAML。用 $(arg rate) 取启动变量的值。",
+    "只写 arg 时，C++ 的 getParam 不会自动得到这个值。"
+   ],
+   [
+    "不改源码，把 chat 重映射为 news。分别写出命令行和 XML。",
+    "rosrun demo talker chat:=news；在 node 内写 \u003cremap from=\"chat\" to=\"news\"/>。",
+    "口诀是从原名到新名。节点改名使用 __name，和话题重映射分开。"
+   ],
+   [
+    "启动 system.launch，状态为 2 Hz 且不启动监测节点，命令怎么写？",
+    "roslaunch turtle_control system.launch status_rate:=2.0 enable_monitor:=false",
+    "两个参数都要在启动文件中声明并被使用。赋值符号为冒号紧跟等号。"
+   ],
+   [
+    "用命令完成参数设置、查询、删除。",
+    "rosparam set /robot1/ctrl/rate 2.0；rosparam get /robot1/ctrl/rate；rosparam delete /robot1/ctrl/rate",
+    "三条命令必须指向同一完整键名。"
+   ],
+   [
+    "rosparam set 已把频率改为 2，为什么节点仍按 1 Hz 发布？",
+    "节点可能只在启动时读取一次并创建了定时器。需要重新读取参数并调整周期，或用新配置重启。",
+    "服务器里的值变化不会自动重建程序中的定时器。"
+   ],
+   [
+    "为什么把服务端 node 写在客户端前面仍可能调用失败？",
+    "XML 顺序不能保证服务已注册。客户端要先等待服务可用，调用后继续检查 call 的返回值。",
+    "启动进程和服务就绪是不同时间点。"
+   ]
+  ],
+  [
+   [
+    "在 /robot1/ctrl 下取得私有参数 status_rate，缺省值 1.0。",
+    "ros::[①] pnh(\"[②]\");\ndouble hz;\npnh.[③]\u003c[④]>(\"status_rate\", hz, [⑤]);",
+    [
+     "NodeHandle",
+     "~",
+     "param",
+     "double",
+     "1.0"
+    ],
+    "私有句柄加相对键名，完整路径为 /robot1/ctrl/status_rate。hz 为 double。",
+    "ros::NodeHandle pnh(\"~\");\ndouble hz;\npnh.param\u003cdouble>(\"status_rate\", hz, 1.0);"
+   ],
+   [
+    "检测全局参数 /speed，存在时读取并打印，不存在时写入 1.0。",
+    "double v = 0.0;\nif (nh.[①](\"/speed\")) {\n  if (nh.[②](\"[③]\", v))\n    ROS_[④](\"%.1f\", v);\n} else {\n  nh.[⑤](\"/speed\", 1.0);\n}",
+    [
+     "hasParam",
+     "getParam",
+     "/speed",
+     "INFO",
+     "setParam"
+    ],
+    "hasParam 查存在性，getParam 将值写入变量，setParam 修改服务器。",
+    "double v = 0.0;\nif (nh.hasParam(\"/speed\")) {\n  if (nh.getParam(\"/speed\", v))\n    ROS_INFO(\"%.1f\", v);\n} else {\n  nh.setParam(\"/speed\", 1.0);\n}"
+   ],
+   [
+    "日志中打印私有显示名，缺省 turtle。按题意使用字符串模板和 %s。",
+    "ros::NodeHandle p(\"[①]\");\nstd::[②] label;\np.[③]\u003cstd::string>(\"[④]\", label, \"turtle\");\nROS_INFO(\"%s\", label.[⑤]());",
+    [
+     "~",
+     "string",
+     "param",
+     "display_name",
+     "c_str"
+    ],
+    "参数名 display_name 和变量名 label 无须相同。模板参数写 std::string。",
+    "ros::NodeHandle p(\"~\");\nstd::string label;\np.param\u003cstd::string>(\"display_name\", label, \"turtle\");\nROS_INFO(\"%s\", label.c_str());"
+   ],
+   [
+    "在 robot1 分组下启动 ctrl，给它设置私有浮点参数 status_rate。",
+    "\u003claunch>\n  \u003carg name=\"hz\" [①]=\"1.0\"/>\n  \u003c[②] [③]=\"robot1\">\n    \u003cnode pkg=\"turtle_control\" type=\"control_server\" name=\"ctrl\">\n      \u003cparam name=\"status_rate\" type=\"[④]\" value=\"$(arg [⑤])\"/>\n    \u003c/node>\n  \u003c/group>\n\u003c/launch>",
+    [
+     "default",
+     "group",
+     "ns",
+     "double",
+     "hz"
+    ],
+    "变量名为 hz，真正写入的参数名为 status_rate。命令行可用 hz:=2.0 覆盖默认值。",
+    "\u003claunch>\n  \u003carg name=\"hz\" default=\"1.0\"/>\n  \u003cgroup ns=\"robot1\">\n    \u003cnode pkg=\"turtle_control\" type=\"control_server\" name=\"ctrl\">\n      \u003cparam name=\"status_rate\" type=\"double\" value=\"$(arg hz)\"/>\n    \u003c/node>\n  \u003c/group>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "双海龟隔离、YAML 与工作空间覆盖",
+  [
+   [
+    "两组都叫 sim，分别位于 /robot1 和 /robot2，节点名是否冲突？",
+    [
+     "一定冲突",
+     "不冲突",
+     "看编译顺序",
+     "看源码名"
+    ],
+    "B",
+    "两个节点全名不同，基名相同没有问题。"
+   ],
+   [
+    "两个组内的控制器都向 /cmd_vel 发布，且没有 remap，会怎样？",
+    [
+     "仍共用同一话题",
+     "自动改节点名",
+     "自动分开",
+     "启动即报语法错"
+    ],
+    "A",
+    "全局名绕过组命名空间，可能导致交叉控制。"
+   ],
+   [
+    "YAML 顶层已有 control_server，想写入其私有参数，应在哪加载？",
+    [
+     "另一个组内",
+     "任意其他节点内",
+     "control_server 节点内",
+     "组内节点外"
+    ],
+    "D",
+    "让组名与 YAML 中的节点名各出现一次。"
+   ],
+   [
+    "若 YAML 仅有 status_rate: 2.0，应放哪里直接得到节点私有键？",
+    [
+     "目标 node 内",
+     "根层",
+     "组外",
+     "其他节点内"
+    ],
+    "A",
+    "文件已省略节点层级，加载位置要补上这一层。"
+   ],
+   [
+    "同一子 launch 启动两次，适合使用哪个标签？",
+    [
+     "env",
+     "remap",
+     "param",
+     "include"
+    ],
+    "D",
+    "父文件可重复 include，并通过 arg 分别传值。"
+   ],
+   [
+    "/robot2/control_server 的相对服务名 set_motion 解析成什么？",
+    [
+     "/set_motion",
+     "/robot2/control_server/set_motion",
+     "/robot2/set_motion",
+     "/control_server/set_motion"
+    ],
+    "C",
+    "题设为普通句柄，私有句柄才会带节点名。"
+   ],
+   [
+    "A、B 都有 demo 包，想确认实际使用哪一个，首选什么？",
+    [
+     "rosbag info demo",
+     "rosservice list",
+     "rosnode kill demo",
+     "rospack find demo"
+    ],
+    "D",
+    "最直接的证据是查到的真实包路径。"
+   ],
+   [
+    "哪个变量能帮助查看 ROS1 的功能包搜索路径？",
+    [
+     "ROS_HOSTNAME",
+     "HOME",
+     "ROS_MASTER_URI",
+     "ROS_PACKAGE_PATH"
+    ],
+    "D",
+    "查看实际路径顺序比只看 source 命令更可靠。"
+   ],
+   [
+    "双实例中一个为 1 Hz，另一个为 2 Hz。后者周期为？",
+    [
+     "2 秒",
+     "1 秒",
+     "0.2 秒",
+     "0.5 秒"
+    ],
+    "D",
+    "周期等于频率的倒数。两个节点各读各自的配置。"
+   ],
+   [
+    "接收端显示两个组都是 B 组海龟，优先查哪项？",
+    [
+     "编译线程数",
+     "窗口尺寸",
+     "系统时间",
+     "参数完整路径与加载内容"
+    ],
+    "D",
+    "先排查同名参数覆盖、配置文件传错或私有路径拼错。"
+   ]
+  ],
+  [
+   [
+    "写出两组的 sim 与 control_server 四个节点全名。",
+    "/robot1/sim、/robot1/control_server、/robot2/sim、/robot2/control_server。",
+    "命名空间作为前缀，组内节点基名可以复用。"
+   ],
+   [
+    "为什么只改两个控制节点的名字不能保证互不干扰？",
+    "节点名只标识节点。若仍共享全局话题或服务，数据会混接。应用不同 group 命名空间，配合相对名及 remap。",
+    "节点、话题、服务和参数需要分别确认全名。"
+   ],
+   [
+    "给 robot1 直行，给 robot2 绕圆，各写一次调用。",
+    "rosservice call /robot1/set_motion \"straight\" 1.0 0.0；rosservice call /robot2/set_motion \"circle\" 1.0 1.0",
+    "模式和速度通过请求传递，组前缀决定控制对象。"
+   ],
+   [
+    "如何证明两组状态发布频率确实独立？",
+    "分别运行 rostopic hz /robot1/turtle_status 和 rostopic hz /robot2/turtle_status。取多条样本，预期约为 1 Hz 和 2 Hz。",
+    "rosparam get 只能证明配置值，hz 才能验证实际输出。"
+   ],
+   [
+    "YAML 含 control_server 层，却在同名 node 内加载，写出错路径并修复。",
+    "错键为 /robot1/control_server/control_server/status_rate。把加载移到 group 内、node 外，或删除 YAML 中重复的节点层。",
+    "目标键中 control_server 只出现一次。"
+   ],
+   [
+    "怎样把同一个子启动文件复用为两套系统？",
+    "父文件两次 include 同一个子文件，分别传 robot_ns 和 config_file。子文件用 group 设置命名空间，再加载各自 YAML。",
+    "除了名称前缀，还要确保两份配置文件指向正确。"
+   ],
+   [
+    "怎样验证 B 工作空间覆盖 A 中的同名包 demo？",
+    "先加载 A，再在此环境构建 B。加载 B 后查 rospack find demo、echo $ROS_PACKAGE_PATH，并比对包内版本标记。",
+    "应看到 B 的包路径及对应版本。只凭最后 source 的顺序不能下结论。"
+   ],
+   [
+    "要看 robot1 的显示名和 robot2 的状态频率，命令是什么？",
+    "rosparam get /robot1/status_monitor/display_name；rosparam get /robot2/control_server/status_rate",
+    "显示名属于监测节点，频率属于控制节点。不要把两个键都放进同一节点。"
+   ]
+  ],
+  [
+   [
+    "同一程序启动两份。用默认句柄和相对名称注册服务与状态发布器。",
+    "ros::[①] nh;\nros::ServiceServer s =\n    nh.[②](\"[③]\", handle);\nros::Publisher p =\n    nh.[④]\u003cturtle_interfaces::TurtleStatus>(\"[⑤]\", 10);",
+    [
+     "NodeHandle",
+     "advertiseService",
+     "set_motion",
+     "advertise",
+     "turtle_status"
+    ],
+    "两个名称都不以 / 开头，才能随组名变化。handle 是已定义的服务回调。",
+    "ros::NodeHandle nh;\nros::ServiceServer s =\n    nh.advertiseService(\"set_motion\", handle);\nros::Publisher p =\n    nh.advertise\u003cturtle_interfaces::TurtleStatus>(\"turtle_status\", 10);"
+   ],
+   [
+    "默认句柄中使用相对名，交给 launch 映射。订阅 Pose，发布 Twist。",
+    "ros::Subscriber a =\n    nh.[①](\"[②]\", 10, poseCb);\nros::Publisher b =\n    nh.advertise\u003c[③]::[④]>(\"[⑤]\", 10);",
+    [
+     "subscribe",
+     "pose",
+     "geometry_msgs",
+     "Twist",
+     "cmd_vel"
+    ],
+    "类型由话题内容决定，字符串名称由程序约定，再由 remap 接入仿真器。",
+    "ros::Subscriber a =\n    nh.subscribe(\"pose\", 10, poseCb);\nros::Publisher b =\n    nh.advertise\u003cgeometry_msgs::Twist>(\"cmd_vel\", 10);"
+   ],
+   [
+    "订阅一组的状态，在尚未收到位姿时输出警告。",
+    "void cb(const turtle_interfaces::[①]::ConstPtr &s) {\n  if ([②]s->[③])\n    ROS_[④](\"pose not ready\");\n  else\n    ROS_INFO(\"%.2f\", s->[⑤]);\n}",
+    [
+     "TurtleStatus",
+     "!",
+     "pose_valid",
+     "WARN",
+     "theta"
+    ],
+    "false 表示还没有有效位姿。有效时再读 theta，避免误把默认零值当作实测值。",
+    "void cb(const turtle_interfaces::TurtleStatus::ConstPtr &s) {\n  if (!s->pose_valid)\n    ROS_WARN(\"pose not ready\");\n  else\n    ROS_INFO(\"%.2f\", s->theta);\n}"
+   ],
+   [
+    "子文件已声明 robot_ns 和 config_file。补全父文件中第二套实例。",
+    "\u003claunch>\n  \u003c[①] [②]=\"$([③] turtle_bringup)/launch/single_turtle.launch\">\n    \u003carg name=\"robot_ns\" [④]=\"[⑤]\"/>\n    \u003carg name=\"config_file\"\n         value=\"$(find turtle_bringup)/config/robot2.yaml\"/>\n  \u003c/include>\n\u003c/launch>",
+    [
+     "include",
+     "file",
+     "find",
+     "value",
+     "robot2"
+    ],
+    "include 内用 value 给子文件传实参。子文件要用相同的 arg 名接收。",
+    "\u003claunch>\n  \u003cinclude file=\"$(find turtle_bringup)/launch/single_turtle.launch\">\n    \u003carg name=\"robot_ns\" value=\"robot2\"/>\n    \u003carg name=\"config_file\"\n         value=\"$(find turtle_bringup)/config/robot2.yaml\"/>\n  \u003c/include>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "回调、频率、定时器与日志",
+  [
+   [
+    "5 Hz 对应的目标周期为多少？",
+    [
+     "5 秒",
+     "0.05 秒",
+     "0.5 秒",
+     "0.2 秒"
+    ],
+    "D",
+    "周期 T=1/f，1÷5=0.2 秒。"
+   ],
+   [
+    "10 Hz 循环本轮耗时 0.03 秒，理想情况下还休眠多久？",
+    [
+     "0.13 秒",
+     "0.30 秒",
+     "0.10 秒",
+     "0.07 秒"
+    ],
+    "D",
+    "先算 0.1 秒周期，再扣除工作时间。"
+   ],
+   [
+    "若 5 Hz 循环每轮工作已耗时 0.25 秒，哪项正确？",
+    [
+     "必能保持 5 Hz",
+     "再睡 0.2 秒",
+     "睡负数",
+     "基本无剩余休眠时间"
+    ],
+    "D",
+    "工作本身超过周期，Rate 无法保证达到目标频率。"
+   ],
+   [
+    "只靠订阅回调工作的单线程节点，常在 main 最后调用什么？",
+    [
+     "ros::shutdown()",
+     "ros::spin()",
+     "ros::init()",
+     "ros::ok()"
+    ],
+    "B",
+    "spin 阻塞处理回调，直到节点关闭等条件发生。"
+   ],
+   [
+    "ros::spinOnce() 最准确的含义是什么？",
+    [
+     "处理一轮可用回调",
+     "只运行一个回调",
+     "清空所有未来消息",
+     "创建一个线程"
+    ],
+    "A",
+    "一次可能执行多个回调，也可能没有回调可执行。"
+   ],
+   [
+    "哪个对象表示一段时长？",
+    [
+     "ros::NodeHandle",
+     "ros::Duration",
+     "ros::Publisher",
+     "ros::Time"
+    ],
+    "B",
+    "Time 是时间点，两个时间点之差为 Duration。"
+   ],
+   [
+    "定时器周期为 0.25 秒，理论上每秒触发多少次？",
+    [
+     "4",
+     "25",
+     "2",
+     "0.25"
+    ],
+    "A",
+    "1÷0.25=4。回调调度拥堵时，实测可能有偏差。"
+   ],
+   [
+    "把未保存返回对象的临时 Timer 创建语句单独执行，会有什么风险？",
+    [
+     "自动变成服务",
+     "编译一定失败",
+     "对象销毁后定时器停止",
+     "自动无限线程"
+    ],
+    "C",
+    "需让 Timer 句柄在希望定时器工作期间保持存活。"
+   ],
+   [
+    "执行 ROS_FATAL 后，哪项说法准确？",
+    [
+     "必定退出",
+     "只记录该级别日志，不保证退出",
+     "必定关机",
+     "自动重启"
+    ],
+    "B",
+    "要退出需明确 return 或采取相应关闭操作。"
+   ],
+   [
+    "用 ROS_INFO 的 %s 输出 std::string s，通常传入什么？",
+    [
+     "s.c_str()",
+     "s[0]",
+     "s.size()",
+     "&s"
+    ],
+    "A",
+    "%s 需要以空字符结束的字符指针。"
+   ]
+  ],
+  [
+   [
+    "比较 spin 与 spinOnce，并各举一个使用场景。",
+    "spin 持续阻塞处理回调，适用于纯订阅节点。spinOnce 处理一轮后返回，适用于同时发布和处理回调的主循环。",
+    "若把 spin 放在循环发布语句前，正常运行时后面的发布就执行不到。"
+   ],
+   [
+    "5 Hz 循环每轮先处理 50 ms，问周期和理想休眠时间。",
+    "周期是 1/5 秒，即 200 ms。理想休眠为 200−50=150 ms。",
+    "Rate 会尽量补足剩余时间，不能把工作时间又加到完整周期上。"
+   ],
+   [
+    "固定 sleep 0.1 秒与 10 Hz 的 Rate 有什么区别？每轮工作 0.02 秒。",
+    "固定休眠时总周期约 0.12 秒，频率约 8.33 Hz。Rate 在理想条件下只补休约 0.08 秒，目标为 10 Hz。",
+    "先区分固定休眠时长和目标循环周期。"
+   ],
+   [
+    "如何让同一控制节点以 10 Hz 发速度、以 2 Hz 发状态？",
+    "主循环设 ros::Rate rate(10)，每轮 spinOnce、发布速度并休眠。另建周期 0.5 秒的 Timer，在回调里发布状态。",
+    "定时器仍需要处理回调队列，不能只创建后就不管。"
+   ],
+   [
+    "怎样求一段代码的耗时并转换为秒？",
+    "先记 ros::Time t0 = ros::Time::now()，结束时取 ros::Duration d = ros::Time::now() - t0，再用 d.toSec()。",
+    "使用 ROS 时间时要留意仿真时钟是否推进。"
+   ],
+   [
+    "按严重程度从低到高写出五个 C++ 日志宏。",
+    "ROS_DEBUG、ROS_INFO、ROS_WARN、ROS_ERROR、ROS_FATAL。",
+    "警告用 WARN，错误用 ERROR。日志级别和程序是否退出要分开记。"
+   ],
+   [
+    "订阅关系已建立，主程序却一直没有执行回调，排查什么？",
+    "确认有实际消息，订阅对象仍存活，程序没有提前退出，且执行 spin 或周期性执行 spinOnce。",
+    "建立连接只是第一步，回调还需要被调度。"
+   ],
+   [
+    "定时器频率来自 status_rate，为什么要先检查参数？",
+    "周期是 1.0/status_rate。应先确认频率有限且大于 0，否则拒绝配置或回退到有效默认值。",
+    "不能对零取倒数，负数也不能用作正常周期。"
+   ]
+  ],
+  [
+   [
+    "设频率为 hz，保留 Timer 对象，回调 tick 的形参使用标准事件类型。",
+    "void tick(const ros::[①] &event) {\n  ROS_INFO(\"tick\");\n}\n// main 内，已保证 hz > 0\nros::[②] timer = nh.[③](\n    ros::[④]([⑤] / hz), tick);\nros::spin();",
+    [
+     "TimerEvent",
+     "Timer",
+     "createTimer",
+     "Duration",
+     "1.0"
+    ],
+    "createTimer 接收周期。写 1.0 可避免 hz 也是整数时发生整数除法。",
+    "void tick(const ros::TimerEvent &event) {\n  ROS_INFO(\"tick\");\n}\n// main 内，已保证 hz > 0\nros::Timer timer = nh.createTimer(\n    ros::Duration(1.0 / hz), tick);\nros::spin();"
+   ],
+   [
+    "计算耗时，以秒为单位输出，保留两位小数。",
+    "ros::[①] start = ros::Time::[②]();\ndoWork();\nros::[③] dt = ros::Time::now() [④] start;\nROS_INFO(\"%.2f\", dt.[⑤]());",
+    [
+     "Time",
+     "now",
+     "Duration",
+     "-",
+     "toSec"
+    ],
+    "结束减开始得到时长。doWork 是题设已有的工作函数。",
+    "ros::Time start = ros::Time::now();\ndoWork();\nros::Duration dt = ros::Time::now() - start;\nROS_INFO(\"%.2f\", dt.toSec());"
+   ],
+   [
+    "只要节点正常就以 5 Hz 循环。先处理回调，再发布已有消息 m。",
+    "ros::[①] rate([②]);\nwhile (ros::[③]()) {\n  ros::[④]();\n  pub.publish(m);\n  rate.[⑤]();\n}",
+    [
+     "Rate",
+     "5",
+     "ok",
+     "spinOnce",
+     "sleep"
+    ],
+    "Rate 控节奏，spinOnce 管回调，publish 发数据。三个操作的作用互不替代。",
+    "ros::Rate rate(5);\nwhile (ros::ok()) {\n  ros::spinOnce();\n  pub.publish(m);\n  rate.sleep();\n}"
+   ],
+   [
+    "仅在开关为真时启动监测节点。异常退出后延迟两秒重启。",
+    "\u003claunch>\n  \u003carg name=\"enable_monitor\" default=\"[①]\"/>\n  \u003cnode pkg=\"turtle_control\" type=\"status_monitor\" name=\"monitor\"\n        [②]=\"$(arg [③])\"\n        [④]=\"true\" [⑤]=\"2\"/>\n\u003c/launch>",
+    [
+     "true",
+     "if",
+     "enable_monitor",
+     "respawn",
+     "respawn_delay"
+    ],
+    "if 控制是否启动，respawn 管退出后的重启。与 required=true 不能同时使用。",
+    "\u003claunch>\n  \u003carg name=\"enable_monitor\" default=\"true\"/>\n  \u003cnode pkg=\"turtle_control\" type=\"status_monitor\" name=\"monitor\"\n        if=\"$(arg enable_monitor)\"\n        respawn=\"true\" respawn_delay=\"2\"/>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "TF2 坐标变换与传感器安装",
+  [
+   [
+    "常用机器人本体坐标系的正方向约定是？",
+    [
+     "前左上",
+     "前右上",
+     "右前下",
+     "左后上"
+    ],
+    "A",
+    "按 x、y、z 依次是前、左、上，构成右手系。"
+   ],
+   [
+    "传感器刚性固定在底盘上，传感器相对底盘的变换属于？",
+    [
+     "动态",
+     "由速度决定",
+     "必须每帧改变",
+     "静态"
+    ],
+    "D",
+    "即使整车在运动，安装关系仍可保持不变。"
+   ],
+   [
+    "TransformStamped 中父坐标系写入哪里？",
+    [
+     "header.stamp",
+     "translation.x",
+     "child_frame_id",
+     "header.frame_id"
+    ],
+    "D",
+    "child_frame_id 写子坐标系，stamp 写时间。"
+   ],
+   [
+    "用 x、y、z、w 排列的单位四元数，哪项表示零旋转？",
+    [
+     "(0,0,0,0)",
+     "(0,0,0,1)",
+     "(1,0,0,0)",
+     "(0,0,1,0)"
+    ],
+    "B",
+    "全零四元数范数为 0，不能表示有效姿态。"
+   ],
+   [
+    "setRPY 的三个角按什么顺序传入？",
+    [
+     "pitch,roll,yaw",
+     "x,y,z 平移量",
+     "roll,pitch,yaw",
+     "yaw,pitch,roll"
+    ],
+    "C",
+    "分别绕 x、y、z 轴，角度使用弧度。"
+   ],
+   [
+    "TF2 树中一个子坐标系在同一时刻通常有几个直接父系？",
+    [
+     "一个",
+     "无限个",
+     "至少两个",
+     "必须零个"
+    ],
+    "A",
+    "每个非根坐标系有唯一父系，避免树中出现环。"
+   ],
+   [
+    "把 laser 坐标下的点变到 base_link，lookupTransform 前两个参数是？",
+    [
+     "laser, base_link",
+     "world, laser",
+     "先填时间",
+     "base_link, laser"
+    ],
+    "D",
+    "牢记目标在前、来源在后。"
+   ],
+   [
+    "查询时 ros::Time(0) 通常表示什么？",
+    [
+     "等待 0 秒",
+     "永远返回单位矩阵",
+     "只查启动瞬间",
+     "最近可用的共同时间"
+    ],
+    "D",
+    "不是把数值零当成实际采样时刻。"
+   ],
+   [
+    "传感器位于车体左侧 0.10 m，平移中的哪个量为正？",
+    [
+     "z",
+     "y",
+     "yaw",
+     "roll"
+    ],
+    "B",
+    "左侧对应 y 正向，朝左看才涉及 yaw。"
+   ],
+   [
+    "海龟在 world 中移动，其相对于 world 的位姿适合怎样发布？",
+    [
+     "只发一次静态变换",
+     "随位姿更新动态广播",
+     "仅改参数",
+     "变换永远不变"
+    ],
+    "B",
+    "位置和朝向随时间变化，需要带时间戳更新。"
+   ]
+  ],
+  [
+   [
+    "雷达在底盘前 0.25 m、高 0.18 m，水平朝后。写出父子、平移与旋转。",
+    "父 base_link，子 laser。平移 (0.25,0,0.18) m，RPY 为 (0,0,π) rad，使用静态广播。",
+    "水平朝后是绕 z 转 180°，不能只因“朝后”就写绕 x 翻转。"
+   ],
+   [
+    "相机在前 0.30 m、左 0.10 m、上 0.20 m，水平朝左。怎么装入 TF 树？",
+    "父 base_link，子 camera_link。平移 (0.30,0.10,0.20) m，RPY 为 (0,0,π/2)，使用静态变换。",
+    "题设按普通机体轴约定，不涉及光学坐标系的额外旋转。"
+   ],
+   [
+    "按 Noetic 的 tf2_ros 欧拉角命令发布上述相机变换。",
+    "rosrun tf2_ros static_transform_publisher 0.30 0.10 0.20 1.5708 0 0 base_link camera_link",
+    "此命令平移后依次填 yaw、pitch、roll，刚好和 C++ 的 setRPY 顺序相反。"
+   ],
+   [
+    "雷达与底盘方向相同，平移为 (1,2,0)，雷达测得点 (3,1,0)，求底盘坐标。",
+    "点坐标按 p父 = R p子 + t 变换。方向相同时 R 为单位阵，所以结果是 (4,3,0)。",
+    "同向可直接相加。若有旋转，先旋转点，再加平移。"
+   ],
+   [
+    "相机相对底盘左转 90°，平移为 (0.3,0.1,0.2)，相机前方 1 m 的点在哪里？",
+    "相机坐标为 (1,0,0)，旋转后为 (0,1,0)，再加平移得到底盘坐标 (0.3,1.1,0.2) m。",
+    "左转后，相机的正前方正好是车体的左方。"
+   ],
+   [
+    "怎样查看 base_link 与 laser 的关系，并输出 TF 树？",
+    "rosrun tf2_ros tf2_echo base_link laser；rosrun tf2_tools view_frames.py",
+    "前者打印变换，后者采集并生成 frames.pdf。这里写的是工具命令。"
+   ],
+   [
+    "为什么监听器刚启动时可能查不到变换？",
+    "缓冲区还没收到 TF，或两帧不连通、名字写错、时间超出缓存。保留监听器，检查树和时间，并捕获异常重试。",
+    "不要在每次查询前重新创建监听器，否则很难积累数据。"
+   ],
+   [
+    "两只海龟跟随时，怎样根据相对位置计算距离与方向误差？",
+    "把目标海龟位置变换到跟随者坐标系。若相对坐标是 (x,y)，距离为 sqrt(x*x+y*y)，方向误差为 atan2(y,x)。",
+    "距离可调线速度，方向误差可调角速度。atan2 先写 y 再写 x。"
+   ]
+  ],
+  [
+   [
+    "已创建静态广播器 br，填坐标系名和姿态。q 是归一化四元数。",
+    "geometry_msgs::[①] t;\nt.header.stamp = ros::Time::now();\nt.header.[②] = \"base_link\";\nt.[③] = \"laser\";\nt.transform.translation.x = 0.25;\nt.transform.translation.z = 0.18;\nt.transform.rotation = tf2::[④](q);\nbr.[⑤](t);",
+    [
+     "TransformStamped",
+     "frame_id",
+     "child_frame_id",
+     "toMsg",
+     "sendTransform"
+    ],
+    "header 中放父系，另一个字段放子系。静态广播器和节点需保持存活。",
+    "geometry_msgs::TransformStamped t;\nt.header.stamp = ros::Time::now();\nt.header.frame_id = \"base_link\";\nt.child_frame_id = \"laser\";\nt.transform.translation.x = 0.25;\nt.transform.translation.z = 0.18;\nt.transform.rotation = tf2::toMsg(q);\nbr.sendTransform(t);"
+   ],
+   [
+    "平面海龟的位姿指针为 p，用 theta 生成姿态，并发动态 TF。",
+    "static tf2_ros::[①] br;\ntf2::[②] q;\nq.[③](0, 0, p->[④]);\nt.transform.rotation = tf2::toMsg(q);\nbr.[⑤](t);",
+    [
+     "TransformBroadcaster",
+     "Quaternion",
+     "setRPY",
+     "theta",
+     "sendTransform"
+    ],
+    "题设 t 的时间、父子系和平移已填写。static 用于保留对象，广播器仍是动态类型。",
+    "static tf2_ros::TransformBroadcaster br;\ntf2::Quaternion q;\nq.setRPY(0, 0, p->theta);\nt.transform.rotation = tf2::toMsg(q);\nbr.sendTransform(t);"
+   ],
+   [
+    "创建缓冲区和监听器，查询 laser 到 base_link 的最近可用变换。",
+    "tf2_ros::[①] buffer;\ntf2_ros::[②] listener(buffer);\n// 下列语句在等待数据后的 try 块中执行\nauto tf = buffer.[③](\n    \"[④]\", \"[⑤]\", ros::Time(0));",
+    [
+     "Buffer",
+     "TransformListener",
+     "lookupTransform",
+     "base_link",
+     "laser"
+    ],
+    "先确定结果想表达在哪个坐标系，再填原坐标系。实际程序要处理查询异常。",
+    "tf2_ros::Buffer buffer;\ntf2_ros::TransformListener listener(buffer);\n// 下列语句在等待数据后的 try 块中执行\nauto tf = buffer.lookupTransform(\n    \"base_link\", \"laser\", ros::Time(0));"
+   ],
+   [
+    "用四元数形式发布零旋转静态变换，父 base_link，子 laser，高 0.18 m。",
+    "\u003claunch>\n  \u003cnode pkg=\"[①]\" type=\"[②]\"\n        name=\"laser_tf\"\n        args=\"0 0 0.18 0 0 0 [③] [④] [⑤]\"/>\n\u003c/launch>",
+    [
+     "tf2_ros",
+     "static_transform_publisher",
+     "1",
+     "base_link",
+     "laser"
+    ],
+    "顺序为 x y z qx qy qz qw 父系 子系。tf2_ros 的这条命令末尾不加发布周期。",
+    "\u003claunch>\n  \u003cnode pkg=\"tf2_ros\" type=\"static_transform_publisher\"\n        name=\"laser_tf\"\n        args=\"0 0 0.18 0 0 0 1 base_link laser\"/>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "Master、分布式运行与排错",
+  [
+   [
+    "ROS1 Master 在话题通信中主要负责什么？",
+    [
+     "保存全部历史",
+     "转发每一帧",
+     "运行控制回调",
+     "注册与匹配"
+    ],
+    "D",
+    "匹配后节点建立直接连接，业务数据无需经 Master 中转。"
+   ],
+   [
+    "Master 意外退出后，哪项最准确？",
+    [
+     "自动迁移",
+     "所有连接立即清零",
+     "已有直连可能继续，新发现受阻",
+     "完全没有影响"
+    ],
+    "C",
+    "原连接与新注册使用的机制不同。"
+   ],
+   [
+    "两机使用同一 Master，应一致的变量是什么？",
+    [
+     "ROS_IP",
+     "ROS_MASTER_URI",
+     "主机名",
+     "本机 IP"
+    ],
+    "B",
+    "Master 地址相同，各自对外公布的主机地址通常不同。"
+   ],
+   [
+    "ROS1 Master 的默认端口是？",
+    [
+     "22",
+     "8080",
+     "11311",
+     "8888"
+    ],
+    "C",
+    "URI 示例为 http://192.168.1.10:11311。"
+   ],
+   [
+    "在从机把 ROS_IP 设成 127.0.0.1 有什么问题？",
+    [
+     "其他机器无法据此回连该从机",
+     "自动连主机",
+     "只影响日志",
+     "一定更快"
+    ],
+    "A",
+    "各机器的回环地址指向各自本机。"
+   ],
+   [
+    "检查主机名 robot-pc 是否能解析并连通，哪个命令最直接？",
+    [
+     "catkin_make",
+     "ping robot-pc",
+     "rosnode list",
+     "rosmsg list"
+    ],
+    "B",
+    "若主机名失败而 IP 能连，优先排查名称解析。"
+   ],
+   [
+    "哪个命令可查看 /robot1/ctrl 的发布、订阅和服务？",
+    [
+     "rosmsg show ctrl",
+     "rospack list",
+     "rosnode info /robot1/ctrl",
+     "rosnode list"
+    ],
+    "C",
+    "info 能查具体节点的通信接口。"
+   ],
+   [
+    "想查看 ROS 节点与话题之间的连接图，应使用什么？",
+    [
+     "rosparam dump",
+     "rqt_plot",
+     "rqt_graph",
+     "rviz 截图"
+    ],
+    "C",
+    "rqt_graph 查看计算图，rqt_plot 看数值曲线。"
+   ],
+   [
+    "查看当前终端实际使用的 Master 地址，用哪条命令？",
+    [
+     "rostopic uri",
+     "echo $ROS_MASTER_URI",
+     "echo ROS_MASTER_URI",
+     "roscore list"
+    ],
+    "B",
+    "shell 中变量名前有 $ 才会展开变量值。"
+   ],
+   [
+    "出现 package not found 时，哪项最有针对性？",
+    [
+     "换海龟名字",
+     "改变控制速度",
+     "检查包名与工作空间环境",
+     "删除全部工作空间"
+    ],
+    "C",
+    "先确认包能否发现，避免破坏已有源码。"
+   ]
+  ],
+  [
+   [
+    "主机为 192.168.1.10，从机为 192.168.1.20，分别写两项环境变量。",
+    "两机都设 export ROS_MASTER_URI=http://192.168.1.10:11311。主机设 export ROS_IP=192.168.1.10，从机设 export ROS_IP=192.168.1.20。",
+    "记成“同一个 Master，各写自己的 IP”。两机必须能互相访问。"
+   ],
+   [
+    "写出分布式通信的检查顺序。",
+    "用 ip addr 或 ifconfig 看地址，两机互相 ping，核对 Master 地址和各自 IP，在主机启动 roscore，从机用 rosnode list 检查。",
+    "还要实际 echo 话题，能查到节点不代表数据连接已建立。"
+   ],
+   [
+    "报 invalid master URI，末尾为 11311export，如何处理？",
+    "两条 export 被拼成一行。打开 ~/.bashrc，将每条 export 单独写一行，source ~/.bashrc 后 echo $ROS_MASTER_URI。",
+    "端口后不能再拼接 export。旧节点要重新启动才能继承新环境。"
+   ],
+   [
+    "单机报 Unable to contact my own server at http://robot-pc:端口，怎么办？",
+    "先 ping robot-pc。仅本机实验可 unset ROS_HOSTNAME，再设 export ROS_IP=127.0.0.1 和 export ROS_MASTER_URI=http://127.0.0.1:11311，重启节点。",
+    "本机需能访问自身公布的地址。这套回环配置不适合跨机器实验。"
+   ],
+   [
+    "rostopic hz 提示 Unable to communicate with master，怎么判断？",
+    "检查启动窗口是否还在运行，执行 echo $ROS_MASTER_URI、rosnode list。若本机 Master 已退出，重新运行相应 roslaunch。",
+    "source 只加载环境，不能代替启动 Master。避免重复启动多个 Master。"
+   ],
+   [
+    "能看到话题名，但 echo 没数据，接着查什么？",
+    "用 rostopic info 查真实发布者和订阅者，用 rostopic type 核对类型，用 rostopic hz 测流量。多机再查能否双向回连。",
+    "仅有订阅者时也可能看到话题名，不能据此证明正在发数据。"
+   ],
+   [
+    "启动第二个同全名节点后第一个退出，怎样解决？",
+    "给实例指定不同 __name 或不同 __ns，也可在 launch 中分别设置 name 或用 group ns 分组。",
+    "区别四种改法。一个改基名，一个改命名空间，各自有命令行和 XML 写法。"
+   ],
+   [
+    "如何确认已启动的速度控制节点和仿真器真的连上了？",
+    "用 rosnode info 查看接口，rostopic info /turtle1/cmd_vel 看发布者和订阅者，再用 rostopic echo -n 1 /turtle1/cmd_vel 看内容。",
+    "既要看连接，也要检查发出的速度是否全为零。"
+   ]
+  ],
+  [
+   [
+    "节点初始化后打印实际完整节点名，随后等待回调。",
+    "ros::[①](argc, argv, \"watcher\");\nros::[②] nh;\nstd::string name = ros::[③]::[④]();\nROS_INFO_STREAM(name);\nros::[⑤]();",
+    [
+     "init",
+     "NodeHandle",
+     "this_node",
+     "getName",
+     "spin"
+    ],
+    "运行时名称可能已被重映射。getName() 读到实际全名，适合排查同名问题。",
+    "ros::init(argc, argv, \"watcher\");\nros::NodeHandle nh;\nstd::string name = ros::this_node::getName();\nROS_INFO_STREAM(name);\nros::spin();"
+   ],
+   [
+    "客户端最多等 3 秒。若服务还没就绪则打印错误并从 main 返回 1。",
+    "ros::[①] c =\n    nh.serviceClient\u003cturtle_interfaces::SetMotion>(\"set_motion\");\nif ([②]c.[③](ros::[④](3.0))) {\n  ROS_[⑤](\"service unavailable\");\n  return 1;\n}",
+    [
+     "ServiceClient",
+     "!",
+     "waitForExistence",
+     "Duration",
+     "ERROR"
+    ],
+    "waitForExistence 返回假时进入错误分支。等待并没有发送运动命令。",
+    "ros::ServiceClient c =\n    nh.serviceClient\u003cturtle_interfaces::SetMotion>(\"set_motion\");\nif (!c.waitForExistence(ros::Duration(3.0))) {\n  ROS_ERROR(\"service unavailable\");\n  return 1;\n}"
+   ],
+   [
+    "完整区分调用失败、业务拒绝和请求接受。c 和 srv 已准备好。",
+    "if (c.[①](srv)) {\n  if (srv.[②].[③])\n    ROS_INFO(\"accepted\");\n  else\n    ROS_WARN(\"%s\", srv.response.[④].c_str());\n} else {\n  ROS_[⑤](\"call failed\");\n}",
+    [
+     "call",
+     "response",
+     "success",
+     "message",
+     "ERROR"
+    ],
+    "内层 else 是业务拒绝，外层 else 是调用失败。实际写题时把大括号配对看清。",
+    "if (c.call(srv)) {\n  if (srv.response.success)\n    ROS_INFO(\"accepted\");\n  else\n    ROS_WARN(\"%s\", srv.response.message.c_str());\n} else {\n  ROS_ERROR(\"call failed\");\n}"
+   ],
+   [
+    "不改源码，分别在 robot1 和 robot2 下运行同一 turtlesim 程序。",
+    "\u003claunch>\n  \u003c[①] ns=\"[②]\">\n    \u003cnode pkg=\"turtlesim\" type=\"[③]\" name=\"sim\"/>\n  \u003c/group>\n  \u003cgroup [④]=\"[⑤]\">\n    \u003cnode pkg=\"turtlesim\" type=\"turtlesim_node\" name=\"sim\"/>\n  \u003c/group>\n\u003c/launch>",
+    [
+     "group",
+     "robot1",
+     "turtlesim_node",
+     "ns",
+     "robot2"
+    ],
+    "两个节点是 /robot1/sim 和 /robot2/sim。基础名称一样，全名不同。",
+    "\u003claunch>\n  \u003cgroup ns=\"robot1\">\n    \u003cnode pkg=\"turtlesim\" type=\"turtlesim_node\" name=\"sim\"/>\n  \u003c/group>\n  \u003cgroup ns=\"robot2\">\n    \u003cnode pkg=\"turtlesim\" type=\"turtlesim_node\" name=\"sim\"/>\n  \u003c/group>\n\u003c/launch>"
+   ]
+  ]
+ ],
+ [
+  "综合辨析、rosbag 与调试工具",
+  [
+   [
+    "记录指定话题时，rosbag record 对该话题扮演什么角色？",
+    [
+     "参数服务器",
+     "订阅者",
+     "发布者",
+     "服务端"
+    ],
+    "B",
+    "录制端订阅并把收到的消息写到 bag。"
+   ],
+   [
+    "回放 bag 时，rosbag play 对已录话题扮演什么角色？",
+    [
+     "发布者",
+     "订阅者",
+     "Master",
+     "编译器"
+    ],
+    "A",
+    "回放端按记录的时间关系重新发布消息。"
+   ],
+   [
+    "想快速查看 demo.bag 的持续时间、话题和类型，用什么？",
+    [
+     "rostopic info demo.bag",
+     "rosbag info demo.bag",
+     "rosbag list",
+     "rosbag play"
+    ],
+    "B",
+    "info 读包信息，不必把消息实际播放出来。"
+   ],
+   [
+    "想画出 /turtle1/pose 中 x 随时间变化的曲线，用什么？",
+    [
+     "rqt_plot",
+     "roscore",
+     "rosnode list",
+     "rqt_graph"
+    ],
+    "A",
+    "plot 画数值变化，graph 看节点话题关系。"
+   ],
+   [
+    "哪种需求最适合参数服务器？",
+    [
+     "保存可配置的速度上限",
+     "每帧发位姿",
+     "实时传雷达点云",
+     "传相机视频"
+    ],
+    "A",
+    "少量共享配置适合参数，高频数据流通常用话题。"
+   ],
+   [
+    "带有请求和响应的接口应注册在哪个 CMake 指令里？",
+    [
+     "add_library",
+     "target_link_libraries",
+     "add_service_files",
+     "add_message_files"
+    ],
+    "C",
+    "srv 与 msg 的登记指令不同，随后都要生成代码。"
+   ],
+   [
+    "people.msg 嵌套 geometry_msgs/Point pos，取普通对象 m 的 x 用什么？",
+    [
+     "m.pos->x",
+     "m.x",
+     "m.pos.x",
+     "m->pos.x"
+    ],
+    "C",
+    "嵌套字段逐层访问，两个层级都是对象。"
+   ],
+   [
+    "将实现文件 helper.cpp 编译为库，CMake 使用哪项？",
+    [
+     "add_service_files",
+     "add_executable",
+     "add_library",
+     "generate_messages"
+    ],
+    "C",
+    "库提供可复用实现，包含 main 的程序可链接这个库。"
+   ],
+   [
+    "一个话题能否有多个发布者和多个订阅者？",
+    [
+     "必须有服务端",
+     "可以多对多",
+     "只能一对一",
+     "只能一对多"
+    ],
+    "B",
+    "不同节点可发布和接收同一名称、兼容类型的话题。"
+   ],
+   [
+    "关于回放同一组速度消息，下列哪项正确？",
+    [
+     "自动恢复所有参数",
+     "自动启动仿真器",
+     "必定回到同一位置",
+     "初始条件会影响轨迹"
+    ],
+    "D",
+    "回放重发已录消息，不能恢复整个系统状态。"
+   ]
+  ],
+  [
+   [
+    "录制海龟速度与位姿到 demo.bag，再查看并以半速回放。",
+    "rosbag record -O demo.bag /turtle1/cmd_vel /turtle1/pose；按 Ctrl+C 停录；rosbag info demo.bag；rosbag play -r 0.5 demo.bag",
+    "大写 -O 指定文件名，-r 指定倍率。回放运动时避免其他控制器同时发送速度。"
+   ],
+   [
+    "rosbag 与 rqt_graph、rqt_plot 各能回答什么问题？",
+    "rosbag 保存并回放话题数据。rqt_graph 看谁和谁通信。rqt_plot 看数值随时间怎样变化，如 rqt_plot /turtle1/pose/x。",
+    "依次对应历史消息、连接关系、数值曲线。"
+   ],
+   [
+    "用一句话分别说明话题、服务、参数，再给各举一例。",
+    "话题异步传连续数据，如速度。服务发请求等响应，如切换运动模式。参数按键保存配置，如状态频率。",
+    "按“持续发、问一次、存配置”区分，不要把请求响应说成话题的强制特征。"
+   ],
+   [
+    "如何把自定义服务 AddInts.srv 加入已有接口包？",
+    "放到 srv 目录，声明消息生成和运行依赖，在 CMake 登记 add_service_files(FILES AddInts.srv)，调用 generate_messages() 后编译并重新加载环境。",
+    "用 rossrv show 包名/AddInts 核对字段，再确认客户端、服务端能找到生成的头文件。"
+   ],
+   [
+    "接口包与控制包分开时，使用端还要做什么？",
+    "turtle_control 的 package.xml 声明 turtle_interfaces，find_package 加该组件，使用生成接口的目标依赖 ${catkin_EXPORTED_TARGETS} 并链接 catkin 库。",
+    "只在接口包完成生成，不能保证另一个包按正确次序编译。"
+   ],
+   [
+    "若自定义消息增加 geometry_msgs/Point pos，构建配置要改什么？",
+    "在 package.xml 声明 geometry_msgs，在 find_package 组件和 generate_messages(DEPENDENCIES geometry_msgs) 中加入它，并按需导出该依赖。",
+    "内置 string 和整数不需要这种外部消息包，嵌套别的包的消息需要。"
+   ],
+   [
+    "分别说明 .h、.cpp、add_library 及 target_link_libraries 的作用。",
+    "头文件声明接口，源文件给出实现，add_library 把实现编成库，target_link_libraries 让目标链接所需的库。",
+    "能找到头文件只表明有声明，漏链接库仍可能报 undefined reference。"
+   ],
+   [
+    "双海龟运行时，如何证明只关闭监测端没有破坏控制功能？",
+    "关闭监测开关后用 rosnode list 确认监测节点消失，再调用 /robot1/set_motion，检查 /robot1/turtle_status 和海龟实际运动。",
+    "分别验证节点、服务、状态和运动。订阅端退出不等于发布端退出。"
+   ]
+  ],
+  [
+   [
+    "按实验一扩展消息发布学号和班级。题设消息字段为 ID、class_name。",
+    "#include \u003cstudent_info_msg/[①].h>\n// main 内\nstudent_info_msg::[②] m;\nm.[③] = 12345678;\nm.[④] = \"机器人示例班\";\nid_pub.[⑤](m);",
+    [
+     "student_info",
+     "student_info",
+     "ID",
+     "class_name",
+     "publish"
+    ],
+    "字段名区分大小写。ID 按题设写入可由 uint32 表示的数值。",
+    "#include \u003cstudent_info_msg/student_info.h>\n// main 内\nstudent_info_msg::student_info m;\nm.ID = 12345678;\nm.class_name = \"机器人示例班\";\nid_pub.publish(m);"
+   ],
+   [
+    "位姿回调。全局状态对象为 status，收到第一条真实反馈后才置有效。",
+    "void poseCb(const turtlesim::[①]::ConstPtr &p) {\n  status.x = p[②]x;\n  status.y = p->[③];\n  status.[④] = p->theta;\n  status.pose_valid = [⑤];\n}",
+    [
+     "Pose",
+     "->",
+     "y",
+     "theta",
+     "true"
+    ],
+    "左侧是状态对象，右侧是消息指针。pose_valid 在首次回调前应初始化为 false。",
+    "void poseCb(const turtlesim::Pose::ConstPtr &p) {\n  status.x = p->x;\n  status.y = p->y;\n  status.theta = p->theta;\n  status.pose_valid = true;\n}"
+   ],
+   [
+    "用 C++ 将一条 std_msgs::String 消息写入文件。写模式，话题 /chat。",
+    "rosbag::[①] bag;\nbag.[②](\"demo.bag\", rosbag::bagmode::[③]);\nstd_msgs::String m;\nm.data = \"hello\";\nbag.[④](\"/chat\", ros::Time::now(), m);\nbag.[⑤]();",
+    [
+     "Bag",
+     "open",
+     "Write",
+     "write",
+     "close"
+    ],
+    "依次记对象、打开、模式、写入、关闭。write 的顺序为话题、时间、消息。",
+    "rosbag::Bag bag;\nbag.open(\"demo.bag\", rosbag::bagmode::Write);\nstd_msgs::String m;\nm.data = \"hello\";\nbag.write(\"/chat\", ros::Time::now(), m);\nbag.close();"
+   ],
+   [
+    "YAML 内已含节点层级。在指定组内加载配置，并按开关启动监测端。",
+    "\u003claunch>\n  \u003carg name=\"enable_monitor\" default=\"true\"/>\n  \u003cgroup [①]=\"robot1\">\n    \u003c[②] command=\"[③]\"\n              file=\"$([④] turtle_bringup)/config/robot1.yaml\"/>\n    \u003cnode pkg=\"turtle_control\" type=\"status_monitor\"\n          name=\"status_monitor\" [⑤]=\"$(arg enable_monitor)\"/>\n  \u003c/group>\n\u003c/launch>",
+    [
+     "ns",
+     "rosparam",
+     "load",
+     "find",
+     "if"
+    ],
+    "文件已有 status_monitor 层，加载点选 group 内、node 外。开关只控制指定节点。",
+    "\u003claunch>\n  \u003carg name=\"enable_monitor\" default=\"true\"/>\n  \u003cgroup ns=\"robot1\">\n    \u003crosparam command=\"load\"\n              file=\"$(find turtle_bringup)/config/robot1.yaml\"/>\n    \u003cnode pkg=\"turtle_control\" type=\"status_monitor\"\n          name=\"status_monitor\" if=\"$(arg enable_monitor)\"/>\n  \u003c/group>\n\u003c/launch>"
+   ]
+  ]
+ ]
+]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),src=JSON.parse($('data').textContent),sheet=$('sheet');
+const questions=src.flatMap(([title,m,s,c],n)=>[...m,...s,...c].map((data,i)=>({n,i,id:n*22+i,title,data,type:i<10?'单选题':i<18?'简答操作题':i<21?'C++ 填空':'launch 填空'})));
+const paths={book:'M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z',wrong:'M8 5H5a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M8 3h6v4H8zM9 11l5 5m0-5-5 5',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',menu:'M4 6h16M4 12h16M4 18h16',close:'M6 6l12 12M18 6 6 18',ok:'m4 12 5 5L20 6',down:'m6 9 6 6 6-6'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const num=x=>String(x+1).padStart(2,'0'),ABC='ABCD',cir='①②③④⑤';
+const btn=(a,t,c='',other='')=>'<button type="button" class="'+c+'" data-act="'+a+'" '+other+'>'+t+'</button>';
+const key='ros-mobile-220-v1';
+let state={id:0,ans:{},marks:{},pos:{}},saved=true,view=false,allOpen=false;
+try{let x=JSON.parse(localStorage.getItem(key));if(x&&questions[x.id]&&x.ans&&x.pos&&x.marks)state=x}catch(e){saved=false}
+const record=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){saved=false}};
+const cur=()=>questions[state.id],rec=id=>state.ans[id]||{},rated=id=>typeof rec(id).pass==='boolean',picked=(kind)=>questions.filter(q=>kind==='wrong'?rec(q.id).pass===false:state.marks[q.id]);
+const total=n=>questions.filter(q=>q.n===n&&rated(q.id)).length;
+function topics(){return src.map(([t],i)=>btn('goto:'+(state.pos[i]??i*22),'<span class="num">'+num(i)+'</span><span>'+esc(t)+'</span><span class="count">'+total(i)+'/22</span>','list '+(i===cur().n?'on':''))).join('')}
+function show(title,body){
+ sheet.innerHTML='<div class="row title"><h2 id="sheetname">'+title+'</h2>'+btn('close',icon('close'),'icon','aria-label="关闭"')+'</div><div class="inside">'+body+'</div>';
+ if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+}
+function card(){
+ let q=cur(),s='',a=questions.filter(t=>t.n===q.n);
+ for(const [start,end,title] of [[0,10,'单选题'],[10,18,'简答与操作'],[18,22,'代码填空']]){
+ s+='<b>'+title+'</b><div class="grid">'+a.slice(start,end).map(t=>btn('goto:'+t.id,t.i+1,(rated(t.id)?(rec(t.id).pass?'good':'bad'):'')+(q.id===t.id?' here':''))).join('')+'</div>'}
+ show('第 '+num(q.n)+' 套 · 答题卡','<p class="muted">已完成 '+total(q.n)+' / 22　答对或掌握 '+a.filter(t=>rec(t.id).pass).length+' 题</p><small>绿色表示已掌握，红色表示待复习。点击题号跳转。</small><br><br>'+s+'<div class="actions">'+btn('review','整套背诵','ghost')+btn('reset','本套重练','ghost')+'</div>')
+}
+function result(t,brief=false){
+ const [q,a,b,c]=t.data;let sol,why,code='';
+ if(t.i<10){sol=b+'　'+a[ABC.indexOf(b)];why=c}
+ else if(t.i<18){sol=a;why=b}
+ else{sol=b.map((z,i)=>cir[i]+' '+z).join('　');why=c;
+ code='<pre>'+esc(a).replace(/\[([①-⑤])\]/g,(_,n)=>'<b>'+esc(b[cir.indexOf(n)])+'</b>')+'</pre>'}
+ return '<div class="explain"><h3>参考答案</h3><p class="'+(t.i>=18?'keys':'')+'">'+esc(sol)+'</p>'+code+'<p><strong>解析　</strong>'+esc(why)+'</p></div>'
+}
+function render(){
+ let t=cur(),r=rec(t.id),m=t.i<10,done=rated(t.id),mark=!!state.marks[t.id],ans=done||view,[q,a,b,c]=t.data;
+ $('nav').innerHTML=btn('wrong',icon('wrong')+'错题')+btn('book',icon('book')+'收藏');
+ $('topics').innerHTML='<h2 class="row">专题练习<small>共 220 题</small></h2>'+topics()+'<div class="sidefoot">ROS 1 · Noetic　C++ 与 launch</div>';
+ let html='<div class="row"><div class="eyebrow">第 '+num(t.n)+' 套 / 10</div>'+btn('topics',icon('menu')+'切换专题','mobile ghost')+'<small class="desktop">本套已完成 '+total(t.n)+' / 22</small></div><h1>'+esc(t.title)+'</h1><div class="track"><i style="width:'+((t.i+1)*100/22)+'%"></i></div>';
+ html+='<article class="paper"><div class="row"><div class="meta"><span class="badge">'+t.type+'</span><span>第 '+(t.i+1)+' / 22 题</span></div>'+btn('star',icon('book'),'icon bookmark '+(mark?'on':''),'aria-label="'+(mark?'取消收藏':'收藏本题')+'" aria-pressed="'+mark+'"')+'</div><h2 class="q">'+esc(q)+'</h2>';
+ if(m){
+ html+='<div class="options">'+a.map((z,i)=>{const good=ans&&b===ABC[i],bad=done&&r.choice===i&&!good;
+ return btn('pick:'+i,'<span>'+ABC[i]+'</span><span>'+esc(z)+'</span>'+(good?icon('ok'):bad?icon('close'):''),'opt '+(good?'good':bad?'bad':''),done?'disabled':'')}).join('')+'</div>';
+ html+='<div class="actions">'+(done?btn('again','重新作答','link'):btn('peek',view?'收起解析':'查看解析','link'))+btn('review','整套背诵','link')+'</div>';
+ }else{
+ if(t.i<18)html+='<textarea aria-label="我的回答" data-input="0" placeholder="在这里写答案，或先口述再核对。">'+esc(r.inputs?.[0])+'</textarea>';
+ else html+='<pre>'+esc(a).replace(/\[([①-⑤])\]/g,'<em>[$1]</em>')+'</pre><div class="entry">'+b.map((_,i)=>'<label>'+cir[i]+'<input data-input="'+i+'" spellcheck="false" autocomplete="off" autocapitalize="off" value="'+esc(r.inputs?.[i])+'" placeholder="第 '+(i+1)+' 空"></label>').join('')+'</div>';
+ if(!ans)html+='<div class="actions">'+btn('peek','核对答案','primary')+'</div>';
+ }
+ if(ans){
+ if(done)html+='<div class="notice" role="status">'+(r.pass?(m?'回答正确':'已标记为掌握'):'已加入错题本')+'</div>';
+ html+=result(t);
+ if(!m)html+='<div class="actions">'+btn('fail','待复习',done&&!r.pass?'bad':'ghost')+btn('pass','已掌握',r.pass?'good':'primary')+'</div><div class="actions">'+btn('again','重新作答','link')+'</div>';
+ }
+ html+='</article><div class="foot">'+btn('prev','上一题','ghost',!t.id?'disabled':'')+btn('card',icon('grid')+'答题卡')+btn('next',t.i===21?'本套小结':'下一题','primary')+'</div>';
+ html+='<div class="notice">'+(saved?'进度自动保存在本机浏览器':'当前浏览器未能保存进度')+' · 本套已完成 '+total(t.n)+' / 22<br>课程模拟练习，命令中的中文分号表示换行。</div>';
+ $('lesson').innerHTML=html;
+}
+function go(n){
+ if(!questions[n])return;
+ state.id=n;state.pos[cur().n]=n;view=false;record();if(sheet.open)sheet.close();render();window.scrollTo(0,0)
+}
+function collection(k){
+ let arr=picked(k);show((k==='wrong'?'错题本':'我的收藏')+' · '+arr.length+' 题',arr.length?arr.map(t=>btn('goto:'+t.id,'<span class="num">'+num(t.n)+'-'+num(t.i)+'</span><span>'+esc(t.data[0])+'</span>','list')).join(''):'<p>'+(k==='wrong'?'目前没有错题。答错的单选题和标记为待复习的题目会保存在这里。':'点击题目右上角的书签，就能在这里找到它。')+'</p>')
+}
+function review(){
+ const items=questions.filter(t=>t.n===cur().n);
+ show('第 '+num(cur().n)+' 套 · 背诵模式',btn('openall',allOpen?'收起全部解析':'展开全部解析','ghost')+items.map(t=>'<details class="review" '+(allOpen?'open':'')+'><summary><strong>'+(t.i+1)+'. '+esc(t.data[0])+'</strong></summary>'+(t.i<10?'<p>'+t.data[1].map((z,i)=>ABC[i]+'. '+esc(z)).join('\n')+'</p>':t.i>=18?'<pre>'+esc(t.data[1])+'</pre>':'')+result(t)+btn('goto:'+t.id,'练习这道题','link')+'</details>').join(''))
+}
+document.addEventListener('input',e=>{let i=e.target.dataset.input;if(i===undefined)return;let r=state.ans[state.id]??={};r.inputs??=[];r.inputs[i]=e.target.value;record()});
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-act]');if(!el)return;
+ let [act,s]=el.dataset.act.split(':'),n=Number(s),t=cur(),id=t.id,r=rec(id);
+ switch(act){
+ case 'topics':return show('切换专题',topics());
+ case 'card':return card();
+ case 'book':case 'wrong':return collection(act);
+ case 'review':allOpen=true;return review();
+ case 'openall':allOpen=!allOpen;return review();
+ case 'close':return sheet.close();
+ case 'goto':return go(n);
+ case 'prev':return go(id-1);
+ case 'next':if(t.i<21)return go(id+1);
+ return show('第 '+num(t.n)+' 套 · 小结','<p>已完成 '+total(t.n)+' / 22 题，单选答对 '+questions.filter(q=>q.n===t.n&&q.i<10&&rec(q.id).pass).length+' / 10 题。</p><div class="actions">'+btn('card','查看答题卡','ghost')+(id<219?btn('goto:'+(id+1),'下一套','primary'):btn('topics','切换专题','primary'))+'</div>');
+ case 'star':state.marks[id]=!state.marks[id];break;
+ case 'pick':if(rated(id))return;state.ans[id]={choice:n,pass:ABC[n]===t.data[2]};break;
+ case 'pass':case 'fail':state.ans[id]={...r,pass:act==='pass'};break;
+ case 'peek':view=!view;break;
+ case 'again':delete state.ans[id];return go(id);
+ case 'reset':return show('重新练习本套？','会清除本套的答案和错题记录，保留收藏。<div class="actions">'+btn('close','取消','ghost')+btn('confirm','确认重练','primary')+'</div>');
+ case 'confirm':questions.filter(q=>q.n===t.n).forEach(q=>delete state.ans[q.id]);return go(t.n*22);
+ default:return;
+ }
+ record();render();
+ if(act==='peek'&&view)document.querySelector('.explain')?.scrollIntoView({block:'nearest'})
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet&&!e.target.getBoundingClientRect().toJSON)return;if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close()});
+render();
+
+</script></html>
